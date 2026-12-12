@@ -9,6 +9,8 @@ use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\TestimonialController;
+use App\Http\Controllers\AboutPageController;   
+use App\Http\Controllers\ServicePackageController;
 
 // ==========================================
 // 1. ROUTE PUBLIK
@@ -16,8 +18,10 @@ use App\Http\Controllers\TestimonialController;
 Route::controller(FrontController::class)->group(function () {
     Route::get('/', 'home')->name('home');
     Route::get('/tentang', 'about')->name('front.about');
-    Route::get('/layanan', 'services')->name('front.services');
+    Route::get('/porto', 'porto')->name('front.porto');
     Route::get('/artikel', 'blogIndex')->name('front.blog.index');
+    Route::get('/artikel/{slug}', 'blogShow')->name('front.blog.show'); 
+    Route::get('/layanan/{slug}', 'serviceShow')->name('front.service.show');
 });
 
 // ==========================================
@@ -30,7 +34,7 @@ Route::controller(AuthController::class)->group(function () {
 });
 
 // ==========================================
-// 3. ROUTE ADMIN (Terlindungi Middleware)
+// 3. ROUTE ADMIN (Terlindungi Middleware)  
 // ==========================================
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
     
@@ -42,6 +46,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::resource('posts', PostController::class)->except(['show']);
     Route::controller(PostController::class)->prefix('posts')->name('posts.')->group(function () {
         Route::post('/{post}/archive', 'archive')->name('archive');
+        Route::post('/{post}/publish', 'publish')->name('publish'); 
         Route::post('/upload-image', 'uploadImage')->name('upload-image');
         Route::get('/media-library', 'listImages')->name('media-library');
     });
@@ -51,7 +56,14 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         Route::resource('hero', HeroController::class)->except(['show']);
         Route::resource('clients', ClientController::class)->except(['show']);
         Route::resource('services', ServiceController::class)->except(['show']);
+        Route::resource('service-packages', ServicePackageController::class)->except(['show']);
         Route::resource('portfolios', PortfolioController::class)->except(['show']);
         Route::resource('testimonials', TestimonialController::class)->except(['show']);
+    });
+    
+    // C. Manajemen Tentang Halaman
+    Route::prefix('about')->name('about.')->group(function () {
+        Route::get('/', [AboutPageController::class, 'edit'])->name('edit');
+        Route::put('/', [AboutPageController::class, 'update'])->name('update');
     });
 });

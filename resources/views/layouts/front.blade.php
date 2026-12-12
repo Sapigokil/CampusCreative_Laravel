@@ -4,205 +4,96 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Campus Creative | Agensi Digital Semarang')</title>
-    <meta name="description" content="@yield('meta_description', 'Campus Creative hadir untuk mendigitalisasi bisnis Anda. Melayani pembuatan website, media sosial, multimedia, dan branding kit di Semarang.')">
-    
+    <meta name="description" content="@yield('meta_description', 'Campus Creative hadir membantu brand dan bisnis Anda tumbuh melalui Social Media Management, Desain Feed Instagram, Branding Kit, serta Produksi Konten Kreatif di Semarang.')">    
     <style>
-        /* Variabel Warna Utama (50% Putih, 25% Orange, 25% Dark Grey) */
-        :root {
-            --color-white: #ffffff;
-            --color-white-off: #f4f6f9; 
-            --color-dark-grey: #222529; 
-            --color-grey-light: #6c757d;
-            --color-orange: #ff6b00;
-            --color-orange-light: #fff5eb;
-            --gradient-orange: linear-gradient(135deg, #ff6b00 0%, #ff8c00 100%);
-        }
+        /* ==========================================================================
+           Variabel Warna (60% Putih, 20% Gelap, 20% Oranye)
+           ========================================================================== */
+        :root{ --color-white: #ffffff; --color-white-off: #f8fafc; --color-dark-grey: #0f1115; --color-grey-text: #475569; --color-grey-light: #94a3b8; --color-orange: #ff6b00; --color-orange-hover: #e05e00; --color-orange-light: #fff5ee; --color-border: #e2e8f0;}
+        body{ background-color: var(--color-white); color: var(--color-grey-text); font-family: 'Inter', system-ui, -apple-system, sans-serif; margin: 0; padding: 0; line-height: 1.6; overflow-x: hidden;}
+        .container{ width: 90%; max-width: 1440px; margin: 0 auto;}
 
-        body {
-            background-color: var(--color-white);
-            color: var(--color-grey-light);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
-
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        /* Navigasi / Header */
-        .site-header {
-            background-color: var(--color-white);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-            position: sticky;
-            top: 0;
-            z-index: 999;
-        }
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.2rem 0;
-        }
-        
-        /* Modifikasi CSS Logo untuk mendukung Gambar */
-        .logo {
-            font-size: 1.6rem;
-            font-weight: 900;
-            color: var(--color-dark-grey);
-            text-decoration: none;
-            letter-spacing: -0.5px;
-            display: inline-flex;
-            align-items: center;
-        }
-        .logo span {
-            color: var(--color-orange);
-        }
-        .logo img {
-            max-height: 45px; /* Membatasi tinggi logo agar proporsional di navbar */
-            width: auto;
-        }
-
-        .main-nav ul {
-            list-style: none;
-            display: flex;
-            align-items: center; /* Memastikan semua menu sejajar vertikal */
-            gap: 2rem;
-            margin: 0;
-            padding: 0;
-        }
-        .main-nav a {
-            text-decoration: none;
-            color: var(--color-dark-grey);
-            font-weight: 600;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-        .main-nav a:hover {
-            color: var(--color-orange);
-        }
+        /* ==========================================================================
+           Navigasi / Header (Glassmorphism & Clean Style)
+           ========================================================================== */
+        .site-header{ background-color: rgba(255, 255, 255, 0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(15, 17, 21, 0.03); position: sticky; top: 0; z-index: 999; border-bottom: 1px solid var(--color-border);}
+        .nav-container{ display: flex; justify-content: space-between; align-items: center; padding: 1.2rem 40px; position: relative;}
+        .logo { font-size: 1.6rem; font-weight: 900; color: var(--color-dark-grey); text-decoration: none; letter-spacing: -0.5px; display: inline-flex; align-items: center;}
+        .logo span{ color: var(--color-orange);}
+        .logo img{ max-height: 45px; width: auto; display: block;}
+        .main-nav ul{ list-style: none; display: flex; align-items: center; gap: 2.5rem; margin: 0; padding: 0;}
+        .main-nav a{ text-decoration: none; color: var(--color-dark-grey); font-weight: 700; font-size: 0.95rem; transition: color 0.3s ease;}
+        .main-nav a:hover{ color: var(--color-orange);}
 
         /* Tombol Login di Navbar */
-        .main-nav a.nav-btn-login {
-            background-color: var(--color-orange);
-            color: var(--color-white) !important;
-            padding: 8px 20px;
-            border-radius: 6px;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            box-shadow: 0 4px 10px rgba(255, 107, 0, 0.2);
-        }
-        .main-nav a.nav-btn-login:hover {
-            background-color: #e66000;
-            transform: translateY(-2px);
-            box-shadow: 0 6px 15px rgba(255, 107, 0, 0.3);
-        }
-
+        .main-nav a.nav-btn-login{ background-color: var(--color-orange); color: var(--color-white) !important; padding: 10px 24px; border-radius: 12px; font-weight: 700; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 8px 20px rgba(255, 107, 0, 0.25);}
+        .main-nav a.nav-btn-login:hover{ background-color: var(--color-orange-hover); transform: translateY(-2px); box-shadow: 0 12px 25px rgba(255, 107, 0, 0.35);}
+       
         /* Tombol Global */
-        .btn {
-            display: inline-block;
-            padding: 15px 35px;
-            text-decoration: none;
-            border-radius: 8px;
-            font-weight: 700;
-            transition: all 0.3s ease;
-            border: none;
-            cursor: pointer;
-        }
-        .btn-primary {
-            background: var(--gradient-orange);
-            color: var(--color-white);
-            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.3);
-        }
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(255, 107, 0, 0.4);
-            color: var(--color-white);
-        }
-        .btn-secondary {
-            background-color: transparent;
-            color: var(--color-white);
-            border: 2px solid var(--color-white);
-        }
-        .btn-secondary:hover {
-            background-color: var(--color-white);
-            color: var(--color-dark-grey);
-            transform: translateY(-3px);
+        .btn { display: inline-block; padding: 15px 35px; text-decoration: none; border-radius: 12px; font-weight: 700; transition: all 0.3s ease; border: none; cursor: pointer;}
+        .btn-primary{ background-color: var(--color-orange); color: var(--color-white); box-shadow: 0 10px 30px rgba(255, 107, 0, 0.3);}
+        .btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 15px 35px rgba(255, 107, 0, 0.4); background-color: var(--color-orange-hover);}
+        .btn-secondary{ background-color: transparent; color: var(--color-dark-grey); border: 2px solid var(--color-dark-grey);}
+        .btn-secondary:hover{ background-color: var(--color-dark-grey); color: var(--color-white); transform: translateY(-3px);}
+
+        /* Burger Nav on Mobile */
+        .menu-toggle{ display: none; flex-direction: column; justify-content: center; gap: 5px; width: 42px; height: 42px; background: transparent; border: 1px solid var(--color-border); border-radius: 10px; cursor: pointer; padding: 0 9px; margin-left: auto;}
+        .menu-toggle span{ display: block; width: 100%; height: 2px; background-color: var(--color-dark-grey); border-radius: 2px; transition: transform 0.3s ease, opacity 0.3s ease;}
+
+        /* ==========================================================================
+           Responsif Mobile & Tablet (<= 992px)
+           ========================================================================== */
+        @media (max-width: 992px) {
+            .nav-container{ padding: 1rem 20px; flex-direction: row; justify-content: space-between; align-items: center;}
+            .menu-toggle{ display: flex;}
+            /* Dropdown menu di sisi kanan dengan jarak dari pinggir layar */
+            .main-nav{ display: none; position: absolute; top: calc(100% + 8px); right: 20px; width: 240px; background-color: var(--color-white); border: 1px solid var(--color-border); border-radius: 16px; padding: 1rem; box-shadow: 0 15px 35px rgba(15, 17, 21, 0.1); z-index: 1000;}
+            .main-nav.is-open{ display: block;}
+            .main-nav ul{ flex-direction: column; align-items: flex-end; gap: 0.35rem;}
+            .main-nav ul li{ width: 100%;}
+            .main-nav ul li a{ display: block; text-align: center; padding: 0.65rem 0.85rem; border-radius: 10px;}
+            .main-nav ul li a:hover{ background-color: var(--color-orange-light);}
+            .main-nav a.nav-btn-login{ text-align: center; margin-top: 0.5rem;}
+
+            /* Penyesuaian Footer di Mobile */
+            .site-footer{ padding: 4rem 0 2rem 0;}
+            .footer-grid{ grid-template-columns: 1fr; gap: 2rem; margin-bottom: 2.5rem;}
+            .footer-col h4{ margin-bottom: 0.85rem;}
         }
 
-        /* Footer (Dark Grey) */
-        .site-footer {
-            background: var(--color-dark-grey);
-            color: var(--color-white);
-            padding: 5rem 2rem 2rem 2rem;
-            border-top: 1px solid rgba(255,255,255,0.05);
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 3rem;
-            margin-bottom: 3rem;
-        }
-        .footer-col h4 {
-            color: var(--color-orange);
-            margin-bottom: 1.5rem;
-            font-size: 1.2rem;
-        }
-        .footer-col p, .footer-col ul {
-            font-size: 0.95rem;
-            opacity: 0.8;
-            list-style: none;
-            padding: 0;
-            margin: 0;
-            color: #cccccc;
-        }
-        .footer-col ul li {
-            margin-bottom: 0.8rem;
-        }
-        .footer-col ul li a {
-            color: inherit;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        .footer-col ul li a:hover {
-            color: var(--color-orange);
-        }
-        .footer-bottom {
-            border-top: 1px solid rgba(255,255,255,0.1);
-            padding-top: 2rem;
-            text-align: center;
-            font-size: 0.85rem;
-            opacity: 0.6;
-        }
-
-        /* Responsif untuk Navigasi Mobile */
-        @media (max-width: 768px) {
-            .nav-container { flex-direction: column; gap: 1.5rem; }
-            .main-nav ul { gap: 1rem; flex-wrap: wrap; justify-content: center; align-items: center; }
-            .btn { width: 100%; margin-right: 0; text-align: center; }
-        }
+        /* ==========================================================================
+           Footer (20% Gelap Elegan)
+           ========================================================================== */
+        .site-footer{ background: linear-gradient(180deg, #161922 0%, #050608 100%); color: var(--color-white); padding: 7rem 0 3rem 0; border-top: 1px solid rgba(255,255,255,0.06);}
+        .footer-grid{ display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 3rem; margin-bottom: 4rem;}
+        .footer-col h4{ color: var(--color-orange); margin-bottom: 1.5rem; font-size: 1.2rem; font-weight: 800; letter-spacing: -0.5px;}
+        .footer-col p, .footer-col ul{ font-size: 0.95rem; list-style: none; padding: 0; margin: 0; color: var(--color-grey-light); line-height: 1.8;}
+        .footer-col ul li{ margin-bottom: 0.9rem;}
+        .footer-col ul li a{ color: inherit; text-decoration: none; transition: color 0.3s ease;}
+        .footer-col ul li a:hover{ color: var(--color-orange);}
+        .footer-bottom{ border-top: 1px solid rgba(255,255,255,0.08); padding-top: 2rem; text-align: center; font-size: 0.85rem; color: var(--color-grey-light); opacity: 0.7;}
     </style>
 
     @stack('styles')
 
 </head>
 <body>
-
     <header class="site-header">
         <div class="container nav-container">
             <a href="{{ route('home') }}" class="logo">
-                <img src="{{ asset('storage/logo.png') }}" alt="Campus Creative Logo">
+                <img src="{{ asset('/assets/img/logo.png') }}" alt="Campus Creative Logo">
             </a>
-            
-            <nav class="main-nav">
+            <button type="button" class="menu-toggle" aria-label="Buka Menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <nav class="main-nav" id="mainNav">
                 <ul>
                     <li><a href="{{ route('home') }}">Beranda</a></li>
                     <li><a href="{{ route('front.about') }}">Tentang</a></li>
-                    <li><a href="{{ route('front.services') }}">Layanan</a></li>
-                    <li><a href="{{ route('home') }}/#portofolio">Portofolio</a></li>
+                    <li><a href="{{ route('home') }}/#layanan">Layanan</a></li>
+                    <li><a href="{{ route('front.porto') }}">Portofolio</a></li>
                     <li><a href="{{ route('front.blog.index') }}">Artikel</a></li>
                     <li><a href="{{ route('login') }}" class="nav-btn-login">Login</a></li>
                 </ul>
@@ -219,16 +110,17 @@
             <div class="footer-grid">
                 <div class="footer-col">
                     <a href="{{ route('home') }}" class="logo" style="color: var(--color-white); margin-bottom: 1.5rem; display: block;">Campus <span>Creative</span></a>
-                    <p>Agensi digital terpercaya di Semarang. Kami berfokus pada hasil nyata, performa tinggi, dan desain elegan untuk membantu bisnis Anda tumbuh secara digital.</p>
+                    <p>Agensi kreatif dan manajemen media sosial di Semarang. Kami berfokus pada visual yang berkarakter, konten yang relevan, dan strategi terukur untuk membantu brand Anda tumbuh secara digital.</p>
                 </div>
                 
                 <div class="footer-col">
                     <h4>Layanan Kami</h4>
                     <ul>
-                        <li><a href="{{ route('front.services') }}">Pembuatan Website</a></li>
-                        <li><a href="{{ route('front.services') }}">Pengelolaan Media Sosial</a></li>
-                        <li><a href="{{ route('front.services') }}">Multimedia & Fotografi</a></li>
-                        <li><a href="{{ route('front.services') }}">Branding Kit & Desain</a></li>
+                        <li><a href="{{ route('home') }}/#layanan">Social Media Management</a></li>
+                        <li><a href="{{ route('home') }}/#layanan">Desain Feed Instagram</a></li>
+                        <li><a href="{{ route('home') }}/#layanan">Branding Kit & Desain Grafis</a></li>
+                        <li><a href="{{ route('home') }}/#layanan">Photography, Videography & Editing</a></li>
+                        <li><a href="{{ route('home') }}/#layanan">Desain UI & UX Prototype</a></li>
                     </ul>
                 </div>
 
@@ -236,9 +128,8 @@
                     <h4>Tautan Perusahaan</h4>
                     <ul>
                         <li><a href="{{ route('front.about') }}">Tentang Kami</a></li>
-                        <li><a href="{{ route('home') }}/#portofolio">Portofolio Karya</a></li>
+                        <li><a href="{{ route('front.porto') }}">Portofolio Karya</a></li>
                         <li><a href="{{ route('front.blog.index') }}">Artikel Blog</a></li>
-                        
                     </ul>
                 </div>
 
@@ -251,11 +142,41 @@
             </div>
             
             <div class="footer-bottom">
-                <p>&copy; {{ date('Y') }} Campus Creative - Jasa Pembuatan Website Semarang. All Rights Reserved.</p>
+                <p>&copy; {{ date('Y') }} Campus Creative - Agensi Industri Kreatif &amp; Media Sosial Semarang. All Rights Reserved.</p>
             </div>
         </div>
     </footer>
 
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const toggleBtn = document.querySelector('.menu-toggle');
+            const navMenu = document.getElementById('mainNav');
+
+            if (toggleBtn && navMenu) {
+                toggleBtn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const isOpen = navMenu.classList.toggle('is-open');
+                    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                });
+
+                // Tutup menu saat link diklik
+                navMenu.querySelectorAll('a').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        navMenu.classList.remove('is-open');
+                        toggleBtn.setAttribute('aria-expanded', 'false');
+                    });
+                });
+
+                // Tutup menu saat klik di luar area menu
+                document.addEventListener('click', function (e) {
+                    if (!navMenu.contains(e.target) && !toggleBtn.contains(e.target)) {
+                        navMenu.classList.remove('is-open');
+                        toggleBtn.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+        });
+    </script>
     @stack('scripts')
 
 </body>

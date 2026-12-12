@@ -19,113 +19,30 @@
 
         .navbar-nav { list-style: none; padding-left: 0; margin: 0; margin-top: 10px; display: flex; flex-direction: column; }
         .nav-item { margin: 0; padding: 0; list-style: none; }
-
-        .nav-link {
-            color: #c2c7d0 !important;
-            font-weight: 500 !important;
-            border-radius: 6px !important;
-            margin: 0.15rem 0.5rem !important;
-            padding: 0.65rem 1rem !important;
-            transition: all 0.2s ease;
-            position: relative;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            font-size: 0.9rem;
-        }
-
-        .nav-link:hover {
-            background-color: #495057 !important;
-            color: #ffffff !important;
-        }
-
-        .nav-link.active {
-            background-color: transparent !important; 
-            color: #ffffff !important;
-            font-weight: 700 !important;
-        }
+        .nav-link{ color: #c2c7d0 !important; font-weight: 500 !important; border-radius: 6px !important; margin: 0.15rem 0.5rem !important; padding: 0.65rem 1rem !important; transition: all 0.2s ease; position: relative; text-decoration: none; display: flex; align-items: center; font-size: 0.9rem;}
+        .nav-link:hover{ background-color: #495057 !important; color: #ffffff !important;}
+        .nav-link.active{ background-color: transparent !important; color: #ffffff !important; font-weight: 700 !important;}
 
         /* Garis penanda menu aktif di sebelah kiri */
-        .navbar-nav > .nav-item > .nav-link.active::before {
-            content: '';
-            position: absolute;
-            left: -0.5rem;
-            top: 15%;
-            height: 70%;
-            width: 4px;
-            background-color: #ffffff;
-            border-radius: 0 4px 4px 0;
-            display: block;
-        }
+        .navbar-nav >.nav-item >.nav-link.active::before{ content: ''; position: absolute; left: -0.5rem; top: 15%; height: 70%; width: 4px; background-color: #ffffff; border-radius: 0 4px 4px 0; display: block;}
 
         /* Level 2 Indentation (Sub-Menu) */
-        .category-wrapper .nav-link {
-            margin: 0.15rem 0.5rem 0.15rem 0.5rem !important;
-            padding: 0.5rem 0.75rem !important;
-            font-size: 0.85rem !important;
-        }
+        .category-wrapper .nav-link{ margin: 0.15rem 0.5rem 0.15rem 0.5rem !important; padding: 0.5rem 0.75rem !important; font-size: 0.85rem !important;}
         .category-wrapper .nav-link.active { color: #ffffff !important; font-weight: 700 !important; }
         .category-wrapper .nav-link.active::before { display: none; }
 
         /* Kategori Laci (Accordion Toggle) */
-        .sidenav-category-toggle {
-            padding: 0.75rem 1rem;
-            margin: 0.5rem 0.5rem 0.25rem 0.5rem;
-            background-color: rgba(255, 255, 255, 0.05);
-            border-radius: 8px;
-            cursor: pointer;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: all 0.3s ease;
-            border: 1px solid rgba(255,255,255,0.05);
-            text-decoration: none;
-        }
-        .sidenav-category-toggle:hover {
-            background-color: rgba(255, 255, 255, 0.1);
-            text-decoration: none;
-        }
-        .sidenav-category-toggle .cat-title {
-            font-size: 0.7rem;
-            font-weight: 800;
-            letter-spacing: 1px;
-            color: #c2c7d0; 
-            text-transform: uppercase;
-        }
-        .sidenav-category-toggle .cat-icon {
-            font-size: 0.75rem;
-            transition: transform 0.3s ease;
-            color: rgba(255,255,255,0.5);
-        }
-        .sidenav-category-toggle[aria-expanded="true"] {
-            border-left: 3px solid #ffffff; 
-            background-color: rgba(255, 255, 255, 0.1);
-        }
-        .sidenav-category-toggle[aria-expanded="true"] .cat-icon {
-            transform: rotate(180deg);
-            color: #ffffff;
-        }
-        .sidenav-category-toggle[aria-expanded="true"] .cat-title {
-            color: #ffffff;
-        }
+        .sidenav-category-toggle{ padding: 0.75rem 1rem; margin: 0.5rem 0.5rem 0.25rem 0.5rem; background-color: rgba(255, 255, 255, 0.05); border-radius: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.05); text-decoration: none;}
+        .sidenav-category-toggle:hover{ background-color: rgba(255, 255, 255, 0.1); text-decoration: none;}
+        .sidenav-category-toggle .cat-title{ font-size: 0.7rem; font-weight: 800; letter-spacing: 1px; color: #c2c7d0; text-transform: uppercase;}
+        .sidenav-category-toggle .cat-icon{ font-size: 0.75rem; transition: transform 0.3s ease; color: rgba(255,255,255,0.5);}
+        .sidenav-category-toggle[aria-expanded="true"]{ border-left: 3px solid #ffffff; background-color: rgba(255, 255, 255, 0.1);}
+        .sidenav-category-toggle[aria-expanded="true"] .cat-icon{ transform: rotate(180deg); color: #ffffff;}
+        .sidenav-category-toggle[aria-expanded="true"] .cat-title{ color: #ffffff;}
         
-        .category-wrapper {
-            padding-left: 0.25rem;
-            border-left: 1px dashed rgba(255,255,255,0.2);
-            margin-left: 1rem;
-            margin-bottom: 0.5rem;
-            display: none; /* Disembunyikan secara default */
-        }
-        .category-wrapper.show {
-            display: block; /* Ditampilkan jika aktif */
-        }
-        .icon-wrapper {
-            width: 25px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-right: 10px;
-        }
+        .category-wrapper{ padding-left: 0.25rem; border-left: 1px dashed rgba(255,255,255,0.2); margin-left: 1rem; margin-bottom: 0.5rem; display: none; }
+        .category-wrapper.show{ display: block; }
+        .icon-wrapper{ width: 25px; display: flex; align-items: center; justify-content: center; margin-right: 10px;}
     </style>
 
     <div id="sidenav-collapse-main">
@@ -197,6 +114,11 @@
                             </a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.beranda.service-packages.*') ? 'active' : '' }}" href="{{ route('admin.beranda.service-packages.index') }}" style="padding-left: 2.2rem;">
+                                <span class="nav-link-text"><span>&ensp;&nbsp;</span>↳ Paket Layanan</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.beranda.portfolios.*') ? 'active' : '' }}" href="{{ route('admin.beranda.portfolios.index') }}">
                                 <span class="nav-link-text">4. Karya / Portofolio</span>
                             </a>
@@ -206,15 +128,35 @@
                                 <span class="nav-link-text">5. Review Client</span>
                             </a>
                         </li>
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a class="nav-link" href="#">
                                 <span class="nav-link-text">6. Informasi Bisnis</span>
+                            </a>
+                        </li> -->
+                    </ul>
+                </div>
+            </li>
+            {{-- ========================================================= --}}
+            {{-- 4. MANAJEMEN TENTANG KITA (ABOUT US) --}}
+            {{-- ========================================================= --}}
+            @php
+                $isAboutActive = request()->routeIs('admin.about.*');
+            @endphp
+            <li class="nav-item mt-2">
+                <a class="sidenav-category-toggle" onclick="toggleAccordion('catAbout', this)" aria-expanded="{{ $isAboutActive ? 'true' : 'false' }}">
+                    <span class="cat-title">Tentang Kita</span>
+                    <i class="fas fa-chevron-down cat-icon"></i>
+                </a>
+                <div class="category-wrapper {{ $isAboutActive ? 'show' : '' }}" id="catAbout">
+                    <ul class="navbar-nav" style="margin-top:0;">
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('admin.about.*') ? 'active' : '' }}" href="{{ route('admin.about.edit') }}">
+                                <span class="nav-link-text">~ Tentang Kita (About Us)</span>
                             </a>
                         </li>
                     </ul>
                 </div>
             </li>
-
         </ul>
     </div>
 </div>

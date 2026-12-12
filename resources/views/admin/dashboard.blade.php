@@ -7,4 +7,5 @@
         <h2 style="margin-top: 0;">Dashboard</h2>
         <p>Selamat datang di panel kontrol Base CMS. Gunakan menu di sebelah kiri untuk mulai mengelola konten website Anda.</p>
     </div>
+    
 @endsection

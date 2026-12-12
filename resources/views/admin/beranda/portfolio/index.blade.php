@@ -48,7 +48,10 @@
             <tr>
                 <td>{{ $portfolio->order_position }}</td>
                 <td>
-                    <img src="{{ asset('storage/' . $portfolio->image) }}" alt="Preview" width="120" height="70" class="img-thumb">
+                    @php
+                        $isExternalThumb = \Illuminate\Support\Str::startsWith($portfolio->image, ['http://', 'https://']);
+                    @endphp
+                    <img src="{{ $isExternalThumb ? $portfolio->image : asset('storage/' . $portfolio->image) }}" alt="Preview" width="120" height="70" class="img-thumb">
                 </td>
                 <td>
                     <strong>{{ $portfolio->title }}</strong>

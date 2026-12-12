@@ -33,8 +33,8 @@ class PostController extends Controller
         ]);
 
         // Menghitung Waktu Baca (rata-rata 200 kata per menit)
-        $wordCount = str_word_count(strip_tags($request->content));
-        $readingTime = ceil($wordCount / 200);
+        $wordCount = str_word_count(strip_tags($request->input('content')));
+    $readingTime = max(1, ceil($wordCount / 200));
 
         // Handle Featured Image (Thumbnail Utama)
         $featuredImagePath = null;
@@ -50,7 +50,7 @@ class PostController extends Controller
             'title' => $request->title,
             'slug' => $request->slug ? Str::slug($request->slug) : Str::slug($request->title) . '-' . time(),
             'featured_image' => $featuredImagePath,
-            'content' => $request->content,
+            'content' => $request->input('content'),
             'excerpt' => $request->excerpt,
             'meta_description' => $request->meta_description,
             'tags' => $request->tags,
@@ -78,5 +78,100 @@ class PostController extends Controller
         if (!Storage::disk('public')->exists($path)) $file->storeAs('uploads', $filename, 'public');
         
         return response()->json(['url' => asset('storage/' . $path)]);
+    }
+
+    //fungsi edit
+    public function edit(Post $post)
+{
+    $categories = Category::all();
+    return view('admin.posts.edit', compact('post', 'categories'));
+    }
+
+public function update(Request $request, Post $post)
+{
+    $request->validate([
+        'title'            => 'required|string|max:255',
+        'slug'             => 'nullable|string|max:255|unique:posts,slug,' . $post->id,
+        'content'          => 'nullable|string',
+        'excerpt'          => 'nullable|string',
+        'meta_description' => 'nullable|string|max:160',
+        'category_id'      => 'nullable|exists:categories,id',
+        'tags'             => 'nullable|string',
+        'featured_image'   => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
+    ]);
+
+    // Generate slug otomatis jika dikosongkan
+    $slug = $request->filled('slug')
+        ? Str::slug($request->slug)
+        : Str::slug($request->title);
+
+    // Pastikan slug tetap unik jika berubah
+    if ($slug !== $post->slug && Post::where('slug', $slug)->where('id', '!=', $post->id)->exists()) {
+        $slug .= '-' . time();
+    }
+
+    // Tentukan status berdasarkan tombol yang diklik
+    $status = $request->action === 'publish' ? 'published' : 'draft';
+
+    // Handle upload gambar baru (hapus gambar lama jika diganti)
+    $featuredImagePath = $post->featured_image;
+    if ($request->hasFile('featured_image')) {
+        if ($post->featured_image && Storage::disk('public')->exists($post->featured_image)) {
+            Storage::disk('public')->delete($post->featured_image);
+        }
+        $featuredImagePath = $request->file('featured_image')->store('thumbnails', 'public');
+    }
+
+    $post->update([
+        'title'            => $request->title,
+        'slug'             => $slug,
+        'content'          => $request->input('content'),
+        'excerpt'          => $request->excerpt,
+        'meta_description' => $request->meta_description,
+        'category_id'      => $request->category_id,
+        'tags'             => $request->tags,
+        'featured_image'   => $featuredImagePath,
+        'status'           => $status,
+    ]);
+
+    return redirect()->route('admin.posts.edit', $post->id)
+        ->with('success', 'Artikel berhasil diperbarui!')
+        ->with('post_status', $status)
+        ->with('post_url', url('/artikel/' . $post->slug));
+    }
+    // Fungsi Arsip Artikel
+    public function archive(Post $post)
+    {
+        $post->update([
+            'status' => 'archived',
+        ]);
+
+        return redirect()->route('admin.posts.index')
+            ->with('success', 'Artikel berhasil diarsipkan!');
+    }
+
+    // Fungsi Terbitkan Kembali Artikel yang Diarsipkan
+    public function publish(Post $post)
+    {
+        $post->update([
+            'status' => 'published',
+        ]);
+
+        return redirect()->route('admin.posts.index')
+            ->with('success', 'Artikel berhasil diterbitkan kembali!');
+    }
+
+    // Fungsi Hapus Artikel Permanen
+    public function destroy(Post $post)
+    {
+        // Hapus file featured image dari storage jika ada
+        if ($post->featured_image && Storage::disk('public')->exists($post->featured_image)) {
+            Storage::disk('public')->delete($post->featured_image);
+        }
+
+        $post->delete();
+
+        return redirect()->route('admin.posts.index')
+            ->with('success', 'Artikel berhasil dihapus permanen!');
     }
 }

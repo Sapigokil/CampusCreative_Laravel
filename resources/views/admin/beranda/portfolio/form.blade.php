@@ -38,34 +38,91 @@
             </div>
             <div style="flex: 1;">
                 <label for="category">Kategori / Layanan *</label>
-                <input type="text" name="category" id="category" class="form-control" value="{{ old('category', $portfolio->category) }}" required placeholder="Contoh: Sistem Informasi">
+                <select name="category" id="category" class="form-control" required>
+                    <option value="" disabled {{ old('category', $portfolio->category) ? '' : 'selected' }}>-- Pilih Layanan --</option>
+                    
+                    @foreach($services as $service)
+                        <option value="{{ $service->title }}" {{ old('category', $portfolio->category) == $service->title ? 'selected' : '' }}>
+                            {{ $service->title }}
+                        </option>
+                    @endforeach
+
+                    {{-- Menjaga kompatibilitas jika data lama memiliki kategori di luar daftar aktif --}}
+                    @if($portfolio->exists && $portfolio->category && $portfolio->category !== 'Lainnya' && !$services->contains('title', $portfolio->category))
+                        <option value="{{ $portfolio->category }}" selected>{{ $portfolio->category }}</option>
+                    @endif
+
+                    <option value="Lainnya" {{ old('category', $portfolio->category) == 'Lainnya' ? 'selected' : '' }}>Lainnya</option>
+                </select>
                 @error('category') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
         </div>
 
-        <div class="form-group">
-            <label for="image">Gambar Mockup / Screenshot *</label>
-            
-            <div class="alert-info">
-                <strong>💡 Resolusi yang disarankan:</strong> Format mendatar/landscape (misal: 800x600px). Gambar ini akan otomatis disesuaikan ukurannya ke dalam Card Portofolio.
-            </div>
+        @php
+            $isVideoDefault = old('media_type')
+                ? old('media_type') === 'video'
+                : ($portfolio->exists && \Illuminate\Support\Str::startsWith($portfolio->image, ['http://', 'https://']));
+        @endphp
 
-            <input type="file" name="image" id="image" class="form-control" accept="image/*" {{ $portfolio->exists ? '' : 'required' }}>
-            
-            @if($portfolio->exists && $portfolio->image)
-                <div style="margin-top: 10px;">
-                    <img src="{{ asset('storage/' . $portfolio->image) }}" alt="Preview" width="250" height="150" class="img-preview">
-                </div>
-            @endif
-            
-            @error('image') <span class="text-danger">{{ $message }}</span> @enderror
+        <div class="form-group">
+            <label>Tipe Media Portofolio *</label>
+            <div style="display: flex; gap: 20px; margin-top: 8px;">
+                <label style="font-weight: normal; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                    <input type="radio" name="media_type" value="image" {{ !$isVideoDefault ? 'checked' : '' }} onchange="toggleMediaFields()">
+                    Upload Gambar (Mockup / Desain)
+                </label>
+                <label style="font-weight: normal; cursor: pointer; display: flex; align-items: center; gap: 6px;">
+                    <input type="radio" name="media_type" value="video" {{ $isVideoDefault ? 'checked' : '' }} onchange="toggleMediaFields()">
+                    Link Video (Google Drive / YouTube — Thumbnail Otomatis)
+                </label>
+            </div>
         </div>
 
-        <div class="form-group">
-            <label for="link">URL / Link Proyek (Opsional)</label>
-            <input type="text" name="link" id="link" class="form-control" value="{{ old('link', $portfolio->link) }}" placeholder="Contoh: https://klien-website.com">
-            <small style="color: #666; font-size:12px;">Biarkan kosong jika proyek bersifat rahasia/internal.</small>
-            @error('link') <span class="text-danger">{{ $message }}</span> @enderror
+        {{-- OPSI 1: UPLOAD GAMBAR --}}
+        <div id="section-media-image" style="{{ $isVideoDefault ? 'display:none;' : '' }}">
+            <div class="form-group">
+                <label for="image">Gambar Mockup / Screenshot *</label>
+                <div class="alert-info">
+                    <strong>💡 Resolusi yang disarankan:</strong> Format mendatar/landscape (misal: 800x600px), maksimal 2MB.
+                </div>
+                <input type="file" name="image" id="image" class="form-control" accept="image/jpeg,image/png,image/jpg,image/webp">
+
+                @if($portfolio->exists && $portfolio->image && !$isVideoDefault)
+                    <div style="margin-top: 10px;">
+                        <img src="{{ asset('storage/' . $portfolio->image) }}" alt="Preview" width="250" height="150" class="img-preview">
+                    </div>
+                @endif
+                @error('image') <span class="text-danger">{{ $message }}</span> @enderror
+            </div>
+
+            <div class="form-group">
+                <label for="link">URL / Link Proyek (Opsional)</label>
+                <input type="url" name="link" id="link" class="form-control" value="{{ old('link', !$isVideoDefault ? $portfolio->link : '') }}" placeholder="Contoh: https://klien-website.com">
+                <small style="color: #666; font-size:12px;">Biarkan kosong jika proyek bersifat rahasia/internal.</small>
+                @error('link') <span class="text-danger">{{ $message }}</span> @enderror
+            </div>
+        </div>
+
+        {{-- OPSI 2: LINK VIDEO & THUMBNAIL OTOMATIS --}}
+        <div id="section-media-video" style="{{ !$isVideoDefault ? 'display:none;' : '' }}">
+            <div class="form-group">
+                <label for="video_link">Link Video (Google Drive / YouTube) *</label>
+                <div class="alert-info">
+                    <strong>💡 Ketentuan Link Video:</strong> Masukkan link berbagi <strong>Google Drive</strong> (pastikan akses diset ke <em>"Siapa saja yang memiliki link"</em>) atau link <strong>YouTube</strong>. Thumbnail akan dibuat otomatis.
+                </div>
+                <input type="url" name="video_link" id="video_link" class="form-control"
+                    value="{{ old('video_link', $isVideoDefault ? $portfolio->link : '') }}"
+                    placeholder="Contoh: https://drive.google.com/file/d/14ubtzVhmMzDeJzszijdGMeFbbiD7Ec5q/view"
+                    oninput="previewVideoThumbnail(this.value)">
+                @error('video_link') <span class="text-danger">{{ $message }}</span> @enderror
+
+                <div id="video-thumb-preview-box" style="margin-top: 12px; {{ ($isVideoDefault && $portfolio->image) ? '' : 'display:none;' }}">
+                    <span style="font-size: 12px; color: #666; display: block; margin-bottom: 5px;">Preview Thumbnail Otomatis:</span>
+                    <img id="video-thumb-preview-img"
+                        src="{{ ($isVideoDefault && $portfolio->image) ? $portfolio->image : '' }}"
+                        alt="Preview Thumbnail Video" width="250" height="150" class="img-preview">
+                </div>
+            </div>
         </div>
 
         <div class="form-group" style="display: flex; gap: 20px;">
@@ -90,4 +147,36 @@
         </div>
     </form>
 </div>
+<script>
+function toggleMediaFields() {
+    const selected = document.querySelector('input[name="media_type"]:checked').value;
+    document.getElementById('section-media-image').style.display = (selected === 'image') ? 'block' : 'none';
+    document.getElementById('section-media-video').style.display = (selected === 'video') ? 'block' : 'none';
+}
+
+function previewVideoThumbnail(url) {
+    const box = document.getElementById('video-thumb-preview-box');
+    const img = document.getElementById('video-thumb-preview-img');
+    let thumbUrl = '';
+
+    // Google Drive
+    const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
+    if (driveMatch) {
+        thumbUrl = `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+    }
+
+    // YouTube
+    const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (ytMatch) {
+        thumbUrl = `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg`;
+    }
+
+    if (thumbUrl) {
+        img.src = thumbUrl;
+        box.style.display = 'block';
+    } else {
+        box.style.display = 'none';
+    }
+}
+</script>
 @endsection

@@ -20,6 +20,7 @@
     .post-actions a, .post-actions button { color: #007bff; text-decoration: none; background: none; border: none; padding: 0; cursor: pointer; font-size: 13px; margin-right: 10px; }
     .post-actions .btn-delete { color: #dc3545; }
     .post-actions .btn-archive { color: #6c757d; }
+    .post-actions .btn-publish { color: #28a745; font-weight: bold; }
     
     .badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; text-transform: uppercase; font-weight: bold; }
     .badge-published { background: #d4edda; color: #155724; }
@@ -61,10 +62,15 @@
                         <button type="button" onclick="copyUrl('{{ url('/artikel/'.$post->slug) }}')">Copy URL</button>
                         
                         @if($post->status != 'archived')
-                        <form action="{{ route('admin.posts.archive', $post->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            <button type="submit" class="btn-archive">Arsip</button>
-                        </form>
+    `                        <form action="{{ route('admin.posts.archive', $post->id) }}" method="POST" style="display:inline;">
+                                @csrf
+                                <button type="submit" class="btn-archive">Arsip</button>
+                            </form>
+                        @else
+                            <form action="{{ route('admin.posts.publish', $post->id) }}" method="POST" style="display:inline;">
+                                @csrf
+                                <button type="submit" class="btn-publish">Publish</button>
+                            </form>`
                         @endif
 
                         <form action="{{ route('admin.posts.destroy', $post->id) }}" method="POST" style="display:inline;" onsubmit="return confirm('Hapus artikel ini selamanya?')">
@@ -72,6 +78,7 @@
                             @method('DELETE')
                             <button type="submit" class="btn-delete">Delete</button>
                         </form>
+                        
                     </div>
                 </td>
                 <td>{{ $post->author->name ?? 'Anonim' }}</td>

@@ -4,21 +4,41 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class Service extends Model
 {
     use HasFactory;
 
-    protected $table = 'services';
-
     protected $fillable = [
-        'thumbnail',
         'title',
-        'features', // Menyimpan daftar ceklist (dipisah baris baru)
-        'price', // Harga tampil (Harga Diskon/Asli)
-        'price_strike', // Harga coret (Harga Sebelum Diskon) - Opsional
-        'button_url',
-        'order_position',
-        'is_active'
+        'slug',
+        'icon',        // Sesuaikan jika nama kolom gambar/ikon Anda berbeda (misal: image / thumbnail)
+        'image',
+        'price',
+        'description',
+        'features',    // Sesuaikan dengan nama kolom poin ringkas di tabel Anda
+        'detail_content',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (Service $service) {
+            if (empty($service->slug) || $service->isDirty('title')) {
+                $baseSlug = Str::slug($service->title);
+                $slug = $baseSlug;
+                $counter = 1;
+
+                while (static::where('slug', $slug)->where('id', '!=', $service->id)->exists()) {
+                    $slug = $baseSlug . '-' . $counter++;
+                }
+
+                $service->slug = $slug;
+            }
+        });
+    }
+    public function packages()
+    {
+        return $this->hasMany(ServicePackage::class)->orderBy('order_position', 'asc');
+    }
 }

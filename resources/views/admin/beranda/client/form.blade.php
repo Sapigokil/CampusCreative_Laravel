@@ -60,7 +60,22 @@
         <div class="form-group" style="display: flex; gap: 20px;">
             <div style="flex: 1;">
                 <label for="order_position">Urutan Tampil *</label>
-                <input type="number" name="order_position" id="order_position" class="form-control" value="{{ old('order_position', $client->order_position ?? 1) }}" required>
+                <input 
+                    type="number" 
+                    name="order_position" 
+                    id="order_position" 
+                    class="form-control" 
+                    min="1" 
+                    step="1" 
+                    value="{{ old('order_position', $client->order_position ?? ($nextOrder ?? 1)) }}" 
+                    required
+                >
+                @if(!empty($usedOrders))
+                    <small style="color: #666; font-size:12px;">
+                        Urutan sudah dipakai: <strong>{{ implode(', ', $usedOrders) }}</strong>
+                    </small>
+                @endif
+                <small style="color: #666; font-size:12px;">Gunakan bilangan bulat positif (1, 2, 3, dst).</small>
                 @error('order_position') <span class="text-danger">{{ $message }}</span> @enderror
             </div>
             <div style="flex: 1;">

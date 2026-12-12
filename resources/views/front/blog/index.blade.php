@@ -7,16 +7,27 @@
 <style>
     /* Hero Blog Section */
     .blog-hero {
-        background-color: var(--color-dark-grey);
-        color: var(--color-white);
-        padding: 5rem 2rem;
+        background-image:
+            linear-gradient(rgba(15, 17, 21, 0.48), rgba(15, 17, 21, 0.48)),
+            url("{{ asset('assets/img/tentang-bg.jpg') }}");
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        min-height: 528px;
+        padding: 12rem 0 8rem 0;
+        box-sizing: border-box;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         text-align: center;
         border-bottom: 4px solid var(--color-orange);
     }
     .blog-hero h1 {
-        font-size: 3rem;
-        margin-bottom: 1rem;
-        font-weight: 800;
+        font-size: 4rem; 
+        color: var(--color-white); 
+        font-weight: 900; 
+        letter-spacing: -1.5px;
+        margin-bottom: 1.5rem;
     }
     .blog-hero p {
         font-size: 1.15rem;
@@ -39,7 +50,7 @@
         background-color: var(--color-white);
         border-radius: 12px;
         overflow: hidden;
-        box-shadow: 0 5px 15px rgba(0,0,0,0.04);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.04);
         border: 1px solid #eaeaea;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
         display: flex;
@@ -112,10 +123,15 @@
         color: var(--color-orange);
     }
     .blog-excerpt {
-        font-size: 0.95rem;
-        color: var(--color-grey-light);
-        margin-bottom: 1.5rem;
-        flex-grow: 1;
+    font-size: 0.95rem;
+    color: var(--color-grey-light);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+    display: -webkit-box;
+    line-clamp: 3; /* Maksimal 3 baris */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
     }
     .blog-footer {
         border-top: 1px solid #eee;
@@ -164,56 +180,53 @@
     <section class="blog-container">
         <div class="container">
             <div class="blog-grid">
-                
                 @forelse($posts as $post)
+                    @php
+                        $wordCount = str_word_count(strip_tags($post->content ?? ''));
+                        $readMinutes = max(1, ceil($wordCount / 200));
+                        $thumbUrl = $post->featured_image
+                            ? asset('storage/' . $post->featured_image)
+                            : asset('assets/img/tentang-bg.jpg');
+                        $rawExcerpt = $post->excerpt ?: strip_tags($post->content);
+                        $excerptText = \Illuminate\Support\Str::limit(trim(preg_replace('/\s+/', ' ', $rawExcerpt)), 110);
+                    @endphp
+
                     <article class="blog-card">
                         <div class="blog-img-wrapper">
-                            @if($post->featured_image)
-                                <img src="{{ asset('storage/' . $post->featured_image) }}" alt="{{ $post->title }}" class="blog-img">
-                            @else
-                                <div class="blog-img" style="background-color: var(--color-dark-grey); display:flex; align-items:center; justify-content:center; color:white;">
-                                    <span>Campus Creative</span>
-                                </div>
+                            <a href="{{ route('front.blog.show', $post->slug) }}">
+                                <img src="{{ $thumbUrl }}" alt="{{ $post->title }}" class="blog-img"
+                                    data-fallback="{{ asset('assets/img/dumb.jpg') }}"onerror="this.onerror=null;this.src=this.dataset.fallback;">
+                            </a>
+                            @if($post->category)
+                                <span class="category-badge">{{ $post->category->name }}</span>
                             @endif
-                            
-                            <span class="category-badge">{{ $post->category->name ?? 'Uncategorized' }}</span>
                         </div>
-                        
+
                         <div class="blog-content">
                             <div class="blog-meta">
-                                <span>📅 {{ $post->created_at->format('d M Y') }}</span>
-                                <span>⏱️ {{ $post->reading_time ?? 1 }} min read</span>
+                                <span>📅 {{ $post->created_at->translatedFormat('d M Y') }}</span>
+                                <span>⏱️ {{ $readMinutes }} min read</span>
                             </div>
-                            
+
                             <h2 class="blog-title">
-                                <a href="#">{{ $post->title }}</a>
+                                <a href="{{ route('front.blog.show', $post->slug) }}">{{ $post->title }}</a>
                             </h2>
-                            
-                            <p class="blog-excerpt">
-                                @if($post->excerpt)
-                                    {{ Str::limit($post->excerpt, 120) }}
-                                @else
-                                    {{ Str::limit(strip_tags($post->content), 120) }}
-                                @endif
-                            </p>
-                            
+
+                            <p class="blog-excerpt">{{ $excerptText }}</p>
+
                             <div class="blog-footer">
-                                <span style="color: var(--color-dark-grey); font-weight: 600;">
-                                    ✍️ {{ $post->author->name ?? 'Tim Campus' }}
-                                </span>
-                                <a href="#" class="read-more">Baca Selengkapnya &rarr;</a>
+                                <span>✍️ {{ $post->author->name ?? 'Tim Campus' }}</span>
+                                <a href="{{ route('front.blog.show', $post->slug) }}" class="read-more">Baca Selengkapnya &rarr;</a>
                             </div>
                         </div>
                     </article>
                 @empty
-                    <div style="grid-column: 1 / -1; text-align: center; padding: 4rem; background: var(--color-white); border-radius: 8px; border: 1px dashed #ccc;">
-                        <h3 style="color: var(--color-dark-grey);">Belum Ada Artikel</h3>
-                        <p style="color: var(--color-grey-light);">Artikel yang Anda terbitkan akan muncul di sini.</p>
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 4rem 1rem; color: #666;">
+                        <h3>Belum ada artikel yang diterbitkan.</h3>
+                        <p>Nantikan wawasan dan artikel menarik dari tim kami segera.</p>
                     </div>
                 @endforelse
-
             </div>
-
             <div class="pagination-wrapper">
                 {{ $posts->links() }}
             </div>

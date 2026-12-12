@@ -41,7 +41,7 @@
                 <th>Info Layanan</th>
                 <th>Harga</th>
                 <th>Status</th>
-                <th style="width: 130px;">Aksi</th>
+                <th style="width: 190px;">Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -56,12 +56,18 @@
                     <small style="color: #666;">
                         {{ count(array_filter(explode("\n", str_replace("\r", "", $service->features)))) }} Poin Ceklist
                     </small>
+                    &bull;
+                    @if(!empty($service->detail_content))
+                        <small style="color: #28a745; font-weight: bold;">✓ Detail Terisi</small>
+                    @else
+                        <small style="color: #dc3545;">✕ Detail Kosong</small>
+                    @endif
                 </td>
                 <td>
                     @if($service->price_strike)
                         <span class="price-strike">{{ $service->price_strike }}</span><br>
                     @endif
-                    <strong style="color: #28a745;">{{ $service->price }}</strong>
+                    <strong style="color: #28a745;">Rp {{ $service->price }} ,-</strong>
                 </td>
                 <td>
                     @if($service->is_active)
@@ -71,12 +77,33 @@
                     @endif
                 </td>
                 <td>
-                    <a href="{{ route('admin.beranda.services.edit', $service->id) }}" class="btn btn-warning" style="padding: 6px 12px; font-size:12px;">Edit</a>
-                    <form action="{{ route('admin.beranda.services.destroy', $service->id) }}" method="POST" style="display:inline-block;" onsubmit="return confirm('Apakah Anda yakin ingin menghapus layanan ini?');">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-danger" style="padding: 6px 12px; font-size:12px;">Hapus</button>
-                    </form>
+                    <div style="display: flex; gap: 6px; align-items: center;">
+                        @if($service->slug)
+                            <a href="{{ ($service->button_url && $service->button_url !== '#') ? $service->button_url : route('front.service.show', $service->slug) }}" 
+                            target="_blank" 
+                            class="btn" 
+                            style="background-color: #17a2b8; padding: 6px 10px; font-size: 12px;">
+                            Lihat
+                            </a>
+                        @endif
+
+                        <a href="{{ route('admin.beranda.services.edit', $service->id) }}" 
+                        class="btn btn-warning" 
+                        style="padding: 6px 10px; font-size: 12px;">
+                        Edit
+                        </a>
+
+                        <form action="{{ route('admin.beranda.services.destroy', $service->id) }}" 
+                            method="POST" 
+                            style="margin: 0;" 
+                            onsubmit="return confirm('Apakah Anda yakin ingin menghapus layanan ini?');">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn btn-danger" style="padding: 6px 10px; font-size: 12px;">
+                                Hapus
+                            </button>
+                        </form>
+                    </div>
                 </td>
             </tr>
             @empty
