@@ -98,19 +98,19 @@
                 
                 <div class="category-wrapper {{ $isBerandaActive ? 'show' : '' }}" id="catBeranda">
                     <ul class="navbar-nav" style="margin-top:0;">
-                        <li class="nav-item">
+                        <!-- <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.beranda.hero.*') ? 'active' : '' }}" href="{{ route('admin.beranda.hero.index') }}">
                                 <span class="nav-link-text">1. Hero Image (Slider)</span>
                             </a>
-                        </li>
+                        </li> -->
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.beranda.clients.*') ? 'active' : '' }}" href="{{ route('admin.beranda.clients.index') }}">
-                                <span class="nav-link-text">2. Logo Klien</span>
+                                <span class="nav-link-text">1. Logo Klien</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.beranda.services.*') ? 'active' : '' }}" href="{{ route('admin.beranda.services.index') }}">
-                                <span class="nav-link-text">3. Layanan Utama</span>
+                                <span class="nav-link-text">2. Layanan Utama</span>
                             </a>
                         </li>
                         <li class="nav-item">
@@ -120,12 +120,12 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.beranda.portfolios.*') ? 'active' : '' }}" href="{{ route('admin.beranda.portfolios.index') }}">
-                                <span class="nav-link-text">4. Karya / Portofolio</span>
+                                <span class="nav-link-text">3. Karya / Portofolio</span>
                             </a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('admin.beranda.testimonials.*') ? 'active' : '' }}" href="{{ route('admin.beranda.testimonials.index') }}">
-                                <span class="nav-link-text">5. Review Client</span>
+                                <span class="nav-link-text">4. Review Client</span>
                             </a>
                         </li>
                         <!-- <li class="nav-item">

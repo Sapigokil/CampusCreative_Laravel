@@ -21,13 +21,13 @@
 
     /* Tombol Tambah (Oranye Utama) */
     .pkg-btn-primary {
-        background-color: #ff6b00;
+        background-color: #007bff;
         color: #ffffff;
         padding: 10px 18px;
         font-size: 14px;
     }
     .pkg-btn-primary:hover {
-        background-color: #e05e00;
+        background-color: #0056b3;
         color: #ffffff;
     }
 
