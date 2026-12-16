@@ -103,12 +103,12 @@
 
         <hr class="section-divider">
 
-        <div class="form-group">
+        <!-- <div class="form-group">
             <label for="button_url">Custom URL Tombol (Opsional)</label>
             <input type="text" name="button_url" id="button_url" class="form-control" value="{{ old('button_url', $service->button_url) }}" placeholder="Biarkan kosong agar otomatis membuka halaman Detail Paket">
             <small style="color: #666;">Kosongkan field ini agar tombol <strong>Lihat Detail Paket</strong> otomatis membuka halaman detail layanan ini.</small>
             @error('button_url') <span class="text-danger">{{ $message }}</span> @enderror
-        </div>
+        </div> -->
 
         <div class="form-group" style="display: flex; gap: 20px;">
             <div style="flex: 1;">

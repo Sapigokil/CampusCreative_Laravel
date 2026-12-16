@@ -23,59 +23,59 @@
     .heading-wrapper{ text-align: center; margin-bottom: 2rem;}
 
     /* ==========================================================================
-       1. Hero Section (Dominasi Putih Bersih, Porsi Oranye Dikurangi & Elegan)
+       1. Hero Section (Dominasi Putih Bersih & Minimalis)
        ========================================================================== */    
-    .hero-section{ background: radial-gradient(circle at 90% 10%, rgba(255, 107, 0, 0.06) 0%, transparent 60%), linear-gradient(135deg, #ffffff 40%, var(--color-white-off) 100%); color: var(--color-dark-grey); padding: 3rem 0 0 0; position: relative; border-bottom: 1px solid var(--color-border); overflow: hidden;}
-    /* Blob 1: Lembut di Kanan Atas (Dikurangi opasitasnya agar tidak terlalu oranye) */
-    .hero-section::before{ content: ""; position: absolute; top: -15%; right: -5%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255, 107, 0, 0.08) 0%, rgba(255, 107, 0, 0) 70%); border-radius: 50%; filter: blur(80px); z-index: 1; pointer-events: none;}
-
-    /* Blob 2: Dihilangkan atau dibuat sangat transparan agar area bawah bersih */
-    .hero-section::after{ content: ""; position: absolute; bottom: -20%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255, 107, 0, 0.04) 0%, rgba(255, 107, 0, 0) 70%); border-radius: 50%; filter: blur(90px); z-index: 1; pointer-events: none;}
-    .hero-content h1 { font-size: 4.2rem; margin-bottom: 2rem; line-height: 1.15; color: var(--color-dark-grey); font-weight: 900; letter-spacing: -2px; }
-    
-    /* Mengembalikan teks oranye murni standar tanpa gradasi berlebih */
-    .hero-content h1 .text-orange {
-        color: var(--color-orange);
+    .hero-section { 
+        background: radial-gradient(circle at 90% 10%, rgba(255, 107, 0, 0.06) 0%, transparent 60%), linear-gradient(135deg, #ffffff 40%, var(--color-white-off) 100%); 
+        color: var(--color-dark-grey); 
+        padding: 0.5rem 0 2.5rem 0; /* Jarak lega dari navbar atas */
+        position: relative; 
+        border-bottom: 1px solid var(--color-border); 
+        overflow: hidden;
     }
+    .hero-section::before { content: ""; position: absolute; top: -15%; right: -5%; width: 600px; height: 600px; background: radial-gradient(circle, rgba(255, 107, 0, 0.08) 0%, rgba(255, 107, 0, 0) 70%); border-radius: 50%; filter: blur(80px); z-index: 1; pointer-events: none; }
+    .hero-section::after { content: ""; position: absolute; bottom: -20%; left: -10%; width: 500px; height: 500px; background: radial-gradient(circle, rgba(255, 107, 0, 0.04) 0%, rgba(255, 107, 0, 0) 70%); border-radius: 50%; filter: blur(90px); z-index: 1; pointer-events: none; }
     
+    .hero-content h1 { font-size: 4.2rem; margin-bottom: 2rem; line-height: 1.15; color: var(--color-dark-grey); font-weight: 900; letter-spacing: -2px; }
+    .hero-content h1 .text-orange { color: var(--color-orange); }
     .hero-content p { font-size: 1.3rem; margin-bottom: 3.5rem; color: var(--color-grey-text); line-height: 1.8; max-width: 620px; }
     
     .hero-buttons { display: flex; flex-wrap: wrap; gap: 15px; }
     .btn-cc { display: inline-block; padding: 18px 38px; font-weight: 700; border-radius: 14px; text-decoration: none; transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1); font-size: 1.05rem; text-align: center; }
     
-    /* Tombol Utama (Oranye porsi pas) */
     .btn-cc-primary { background-color: var(--color-orange); color: var(--color-white); box-shadow: 0 10px 25px rgba(255, 107, 0, 0.2); }
     .btn-cc-primary:hover { background-color: var(--color-orange-hover); transform: translateY(-3px); box-shadow: 0 15px 30px rgba(255, 107, 0, 0.3); }
     
-    /* Tombol Alternatif / Sekunder bernuansa Gelap/Netral */
-    .btn-cc.btn-cc-secondary {border: 2px solid var(--color-dark-grey);color: var(--color-dark-grey);background-color: transparent;}   
-    .btn-cc.btn-cc-secondary:hover {background-color: var(--color-dark-grey);color: var(--color-white);transform: translateY(-3px);}
-    
-    /* Mockup Window */
-    .hero-visual-panel { position: relative; }
-    .hero-window-mockup{ background: var(--color-dark-grey); border-radius: 28px; height: 520px; border: 1px solid var(--color-border); box-shadow: 0 30px 60px rgba(15, 17, 21, 0.12); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.4s ease, box-shadow 0.4s ease;}
-    .hero-window-mockup:hover { 
-        transform: translateY(-6px); 
-        box-shadow: 0 35px 70px rgba(15, 17, 21, 0.18); 
+    .btn-cc.btn-cc-secondary { border: 2px solid var(--color-dark-grey); color: var(--color-dark-grey); background-color: transparent; }   
+    .btn-cc.btn-cc-secondary:hover { background-color: var(--color-dark-grey); color: var(--color-white); transform: translateY(-3px); }
+
+    /* Tampilan Default (Desktop) - Tanpa Frame */
+    .hero-responsive { position: relative; margin-top: 0; }
+    .hero-bg-wrapper img { width: 100%; height: auto; display: block }
+
+    /* Slider Controls */
+    .hero-slide-container { position: relative; width: 100%; }
+    .hero-slide-item { display: none; animation: heroFadeIn 0.55s ease; }
+    .hero-slide-item.active { display: block; }
+    @keyframes heroFadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to   { opacity: 1; transform: translateY(0); }
     }
+    .hero-slider-controls { display: flex; align-items: center; justify-content: center; gap: 14px; padding-top: 1.5rem; position: relative; z-index: 5; }
+    .hero-slider-dots { display: flex; align-items: center; gap: 8px; }
+    .hero-dot { width: 10px; height: 10px; border-radius: 999px; background-color: #cbd5e1; cursor: pointer; transition: all 0.3s ease; }
+    .hero-dot.active { width: 28px; background-color: var(--color-orange); }
+    .hero-nav-arrow { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--color-border); background: var(--color-white); color: var(--color-dark-grey); font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.25s ease; }
+    .hero-nav-arrow:hover { background: var(--color-orange); color: var(--color-white); border-color: var(--color-orange); }
 
-    /* Tampilan Default (Desktop) */
-    .hero-responsive{ position: relative; margin-top: -3rem; }
-
-    .hero-bg-wrapper img{ width: 100%; height: auto; display: block;}
-
-    /* Tampilan Mobile (Layar <= 768px) */
+    /* Tampilan Mobile & Tablet */
     @media (max-width: 1000px) {
-        .hero-responsive{ overflow: hidden; margin-top: auto; }
-
-        .hero-content p{ color: #050608; font-style: bold;}
-        /* Konten teks dibuat full-width dan berada di lapisan depan */
-        .hero-responsive .hero-text-col{ width: 100%; flex: 0 0 100%; max-width: 100%; position: relative; z-index: 2;}
-
-        /* Kolom gambar diubah menjadi lapisan background */
-        .hero-responsive .hero-bg-wrapper{ position: absolute; inset: 0; width: 100%; max-width: 100%; z-index: 1; pointer-events: none; }
-
-        .hero-responsive .hero-bg-wrapper img{ width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: var(--bg-opacity, 0.05); }
+        .hero-section { padding: 4.5rem 0 3.5rem 0; }
+        .hero-responsive { overflow: hidden; margin-top: 0; }
+        .hero-content p { color: #050608; font-weight: 600; }
+        .hero-responsive .hero-text-col { width: 100%; flex: 0 0 100%; max-width: 100%; position: relative; z-index: 2; }
+        .hero-responsive .hero-bg-wrapper { position: absolute; inset: 0; width: 100%; max-width: 100%; z-index: 1; pointer-events: none; }
+        .hero-responsive .hero-bg-wrapper img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 0; opacity: var(--bg-opacity, 0.15); }
     }
     /* ==========================================================================
        2. Clients Brand Section (Clean White & Smooth Marquee)
@@ -295,39 +295,36 @@
                 <div class="hero-slide-container" id="hero-slider-main">
                     @foreach($heroes as $index => $hero)
                         <div class="hero-slide-item {{ $index == 0 ? 'active' : '' }}">
-                            <div class="cc-row flex-align-center">
-                                <div class="cc-col-6">
+                            <div class="cc-row flex-align-center hero-responsive" style="--bg-opacity: 0.15;">
+                                <div class="cc-col-6 hero-text-col">
                                     <div class="hero-content">
-                                        <h1>{{ $hero->title ?: 'Jasa Agensi Digital Kreatif' }}</h1>
+                                        <h1>{{ $hero->title ?: 'Agensi Industri Kreatif Profesional' }}</h1>
                                         <p>{{ $hero->subtitle ?: 'Campus Creative hadir untuk mendigitalisasi bisnis Anda. Kami mengelola operasional digital, hingga mengoptimasi jangkauan.' }}</p>
                                         <div class="hero-buttons">
-                                            @if($hero->button_text)
-                                                <a href="{{ $hero->button_link }}" class="btn-cc btn-cc-primary" target="_blank">{{ $hero->button_text }}</a>
-                                            @endif
-                                            <a href="https://wa.me/62816282136" class="btn-cc btn-cc-primary" target="_blank">Hubungi Kami</a>
+                                            <a href="{{ $hero->button_url ?: 'https://wa.me/62816282136' }}" class="btn-cc btn-cc-primary" target="_blank" rel="noopener noreferrer">
+                                                {{ $hero->button_text ?: 'Hubungi Kami' }}
+                                            </a>
                                             <a href="{{ route('home') }}/#layanan" class="btn-cc btn-cc-secondary">Lihat Layanan</a>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="cc-col-6">
-                                    <div class="hero-visual-panel">
-                                        <div class="hero-window-mockup">
-                                            <div class="window-bar"><div class="window-dot"></div><div class="window-dot"></div><div class="window-dot"></div></div>
-                                            <div class="window-canvas">
-                                                <img src="{{ asset('storage/' . $hero->image) }}" alt="{{ $hero->title }}" class="window-dynamic-img">
-                                            </div>
-                                        </div>
-                                    </div>
+                                <div class="cc-col-6 hero-bg-wrapper">
+                                    <img src="{{ asset('storage/' . $hero->image) }}" alt="{{ $hero->title ?: 'Hero Campus Creative' }}">
                                 </div>
                             </div>
                         </div>
                     @endforeach
                 </div>
+
                 @if(count($heroes) > 1)
-                    <div class="hero-slider-dots">
-                        @foreach($heroes as $index => $hero)
-                            <div class="hero-dot {{ $index == 0 ? 'active' : '' }}" onclick="goToSlide('{{ $index }}')"></div>
-                        @endforeach
+                    <div class="hero-slider-controls">
+                        <button type="button" class="hero-nav-arrow" onclick="prevSlide()" aria-label="Slide Sebelumnya">&#10094;</button>
+                        <div class="hero-slider-dots">
+                            @foreach($heroes as $index => $hero)
+                                <div class="hero-dot {{ $index == 0 ? 'active' : '' }}" onclick="goToSlide({{ $index }})"></div>
+                            @endforeach
+                        </div>
+                        <button type="button" class="hero-nav-arrow" onclick="nextSlide()" aria-label="Slide Berikutnya">&#10095;</button>
                     </div>
                 @endif
             @else
@@ -337,7 +334,7 @@
                             <h1>Agensi Industri Kreatif Profesional <span class="text-orange">Semarang</span></h1>
                             <p>Campus Creative hadir membantu individu, komunitas, dan perusahaan membangun identitas yang kuat melalui layanan kreatif terintegrasi. Mulai dari branding, desain grafis, produksi konten, hingga komunikasi visual.</p>
                             <div class="hero-buttons">
-                                <a href="https://wa.me/62816282136" class="btn-cc btn-cc-primary" target="_blank">Hubungi Kami</a>
+                                <a href="https://wa.me/62816282136" class="btn-cc btn-cc-primary" target="_blank" rel="noopener noreferrer">Hubungi Kami</a>
                                 <a href="{{ route('home') }}/#layanan" class="btn-cc btn-cc-secondary">Lihat Layanan</a>
                             </div>
                         </div>
@@ -831,7 +828,7 @@
             const slides = document.querySelectorAll('.hero-slide-item');
             const dots = document.querySelectorAll('.hero-dot');
             
-            if(slides.length <= 1) return; 
+            if (slides.length <= 1) return; 
             
             let currentSlide = 0;
             const slideCount = slides.length;
@@ -842,15 +839,22 @@
                 dots.forEach(dot => dot.classList.remove('active'));
 
                 slides[index].classList.add('active');
-                if(dots[index]) dots[index].classList.add('active');
+                if (dots[index]) dots[index].classList.add('active');
                 
                 currentSlide = index;
             }
 
-            function nextSlide() {
+            window.nextSlide = function() {
                 let next = (currentSlide + 1) % slideCount;
                 showSlide(next);
-            }
+                resetInterval();
+            };
+
+            window.prevSlide = function() {
+                let prev = (currentSlide - 1 + slideCount) % slideCount;
+                showSlide(prev);
+                resetInterval();
+            };
 
             window.goToSlide = function(index) {
                 showSlide(index);
@@ -859,7 +863,10 @@
 
             function resetInterval() {
                 clearInterval(slideInterval);
-                slideInterval = setInterval(nextSlide, 5000); 
+                slideInterval = setInterval(function() {
+                    let next = (currentSlide + 1) % slideCount;
+                    showSlide(next);
+                }, 5000); 
             }
 
             resetInterval();

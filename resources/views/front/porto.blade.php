@@ -138,159 +138,37 @@
             </div>
 
             @php
-                // Daftar 6 layanan utama perusahaan
-                $defaultServices = [
-                    'social-media-management'   => 'Social Media Management',
-                    'desain-feed-instagram'     => 'Desain Feed Instagram',
-                    'branding-kit'              => 'Branding Kit',
-                    'photography-videography'   => 'Photography & Videography',
-                    'editing-video'             => 'Editing Video',
-                    'desain-ui-ux-prototype'    => 'Desain UI & UX Prototype',
-                ];
+                $filterCategories = collect();
 
-                $filterCategories = collect($defaultServices);
-
-                // Gabungkan jika ada layanan tambahan dari database ($services)
-                if (isset($services) && count($services) > 0) {
+                // 1. Ambil kategori filter langsung dari tabel Services yang aktif di database
+                if (isset($services) && $services->isNotEmpty()) {
                     foreach ($services as $srv) {
                         $slug = \Illuminate\Support\Str::slug($srv->title);
-                        if ($slug && !$filterCategories->has($slug)) {
+                        if ($slug) {
                             $filterCategories->put($slug, $srv->title);
                         }
                     }
+                } else {
+                    // Fallback jika tabel services masih kosong
+                    $filterCategories = collect([
+                        'social-media-management'   => 'Social Media Management',
+                        'desain-feed-instagram'     => 'Desain Feed Instagram',
+                        'branding-kit'              => 'Branding Kit',
+                        'photography-videography'   => 'Photography & Videography',
+                        'editing-video'             => 'Editing Video',
+                        'desain-ui-ux-prototype'    => 'Desain UI & UX Prototype',
+                    ]);
                 }
 
-                // Data Statis Portofolio untuk masing-masing layanan
-                $staticPortfolios = [
-                    // 1. Social Media Management
-                    [
-                        'title'    => 'Kampanye Digital & Kalender Konten F&B',
-                        'category' => 'Social Media Management',
-                        'slug'     => 'social-media-management',
-                        'image'    => 'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-                    [
-                        'title'    => 'Strategi Pertumbuhan Akun Brand Fashion',
-                        'category' => 'Social Media Management',
-                        'slug'     => 'social-media-management',
-                        'image'    => 'https://images.unsplash.com/photo-1432888498266-38ffec3eaf0a?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-
-                    // 2. Desain Feed Instagram
-                    [
-                        'title'    => 'Microblog Edukasi & Carousel Interaktif',
-                        'category' => 'Desain Feed Instagram',
-                        'slug'     => 'desain-feed-instagram',
-                        'image'    => 'https://images.unsplash.com/photo-1611162616305-c69b3fa7fbe0?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-                    [
-                        'title'    => 'Puzzle Grid & Template Promo Produk',
-                        'category' => 'Desain Feed Instagram',
-                        'slug'     => 'desain-feed-instagram',
-                        'image'    => 'https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-
-                    // 3. Branding Kit
-                    [
-                        'title'    => 'Identitas Visual & Brand Guidelines Kopi Nusantara',
-                        'category' => 'Branding Kit',
-                        'slug'     => 'branding-kit',
-                        'image'    => 'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-                    [
-                        'title'    => 'Perancangan Logo, Kemasan & Kartu Nama UMKM',
-                        'category' => 'Branding Kit',
-                        'slug'     => 'branding-kit',
-                        'image'    => 'https://images.unsplash.com/photo-1626785774573-4b799315345d?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-
-                    // 4. Photography & Videography
-                    [
-                        'title'    => 'Foto Katalog Produk Komersial Studio',
-                        'category' => 'Photography & Videography',
-                        'slug'     => 'photography-videography',
-                        'image'    => 'https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-                    [
-                        'title'    => 'Dokumentasi Event & Video Profil Perusahaan',
-                        'category' => 'Photography & Videography',
-                        'slug'     => 'photography-videography',
-                        'image'    => 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-
-                    // 5. Editing Video (3 File Video Google Drive dengan Thumbnail Otomatis + Fallback)
-                    [
-                        'title'    => 'HOMI — Video Promosi & Konten Kreatif',
-                        'category' => 'Editing Video',
-                        'slug'     => 'editing-video',
-                        'image'    => 'https://drive.google.com/thumbnail?id=14ubtzVhmMzDeJzszijdGMeFbbiD7Ec5q&sz=w1000',
-                        'fallback' => 'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=800&q=80',
-                        'link'     => 'https://drive.google.com/file/d/14ubtzVhmMzDeJzszijdGMeFbbiD7Ec5q/view?usp=drive_link',
-                        'is_video' => true,
-                    ],
-                    [
-                        'title'    => 'RUMI — Video Branding & Kampanye Visual',
-                        'category' => 'Editing Video',
-                        'slug'     => 'editing-video',
-                        'image'    => 'https://drive.google.com/thumbnail?id=1WYI8Ze8cIDpvgS5ZRBI_DVyxj9vRy2TB&sz=w1000',
-                        'fallback' => 'https://images.unsplash.com/photo-1536240478700-b869070f9279?auto=format&fit=crop&w=800&q=80',
-                        'link'     => 'https://drive.google.com/file/d/1WYI8Ze8cIDpvgS5ZRBI_DVyxj9vRy2TB/view?usp=drive_link',
-                        'is_video' => true,
-                    ],
-                    [
-                        'title'    => 'WE GYM — Video Workout & Reels (Back Day)',
-                        'category' => 'Editing Video',
-                        'slug'     => 'editing-video',
-                        'image'    => 'https://drive.google.com/thumbnail?id=1snamvID5RktUiBSYyc0YK4H--1qf5lNi&sz=w1000',
-                        'fallback' => 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80',
-                        'link'     => 'https://drive.google.com/file/d/1snamvID5RktUiBSYyc0YK4H--1qf5lNi/view?usp=sharing',
-                        'is_video' => true,
-                    ],
-
-                    // 6. Desain UI & UX Prototype
-                    [
-                        'title'    => 'UI/UX Aplikasi Mobile Pemesanan & E-Wallet',
-                        'category' => 'Desain UI & UX Prototype',
-                        'slug'     => 'desain-ui-ux-prototype',
-                        'image'    => 'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-                    [
-                        'title'    => 'Redesign Dashboard Web & Interactive Prototype Figma',
-                        'category' => 'Desain UI & UX Prototype',
-                        'slug'     => 'desain-ui-ux-prototype',
-                        'image'    => 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=800&q=80',
-                        'fallback' => '',
-                        'link'     => '#',
-                        'is_video' => false,
-                    ],
-                ];
+                // 2. Tambahkan kategori dari portofolio jika ada kategori lama yang belum masuk daftar layanan
+                if (isset($portfolios) && $portfolios->isNotEmpty()) {
+                    foreach ($portfolios as $porto) {
+                        $slug = \Illuminate\Support\Str::slug($porto->category);
+                        if ($slug && !$filterCategories->has($slug)) {
+                            $filterCategories->put($slug, $porto->category);
+                        }
+                    }
+                }
             @endphp
 
             {{-- Button Filter Layanan --}}

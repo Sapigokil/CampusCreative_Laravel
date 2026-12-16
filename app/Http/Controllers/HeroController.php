@@ -27,7 +27,7 @@ class HeroController extends Controller
         $request->validate([
             'image' => 'required|image|mimes:jpeg,png,jpg,webp|max:2048',
             'title' => 'nullable|string|max:255',
-            'subtitle' => 'nullable|string|max:255',
+            'subtitle' => 'nullable|string',
             'button_text' => 'nullable|string|max:255',
             'button_url' => 'nullable|string|max:255',
             'order_position' => 'required|integer',
@@ -56,7 +56,7 @@ class HeroController extends Controller
     {
         $request->validate([
             'image' => 'nullable|image|mimes:jpeg,png,jpg,webp|max:2048',
-            'title' => 'nullable|string|max:255',
+            'title' => 'nullable|string',
             'subtitle' => 'nullable|string|max:255',
             'button_text' => 'nullable|string|max:255',
             'button_url' => 'nullable|string|max:255',

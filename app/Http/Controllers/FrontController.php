@@ -67,11 +67,15 @@ class FrontController extends Controller
     // Mengarahkan ke halaman Portofolio
     public function porto()
     {
-        $portfolios = Portfolio::where('is_active', 1)
-                               ->orderBy('order_position', 'asc')
-                               ->get();
+        $services = Service::where('is_active', 1)
+            ->orderBy('order_position', 'asc')
+            ->get();
 
-        return view('front.porto', compact('portfolios'));
+        $portfolios = Portfolio::where('is_active', 1)
+            ->orderBy('order_position', 'asc')
+            ->get();
+
+        return view('front.porto', compact('services', 'portfolios'));
     }
 
     // Mengarahkan ke halaman Layanan & Portofolio
@@ -89,7 +93,7 @@ class FrontController extends Controller
         $posts = Post::with(['category', 'author'])
             ->where('status', 'published')
             ->latest()
-            ->paginate(9);
+            ->paginate(6);
 
         return view('front.blog.index', compact('posts')); // Sesuaikan path view Anda
     }
