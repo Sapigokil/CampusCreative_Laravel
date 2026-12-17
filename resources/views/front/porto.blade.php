@@ -132,61 +132,48 @@
     <section class="portfolio-showcase-section">
         <div class="wide-container">
             <div class="showcase-header">
-                <h2>Karya & Proyek Kami</h2>
+                <h2>Karya &amp; Proyek Kami</h2>
                 <div class="title-accent"></div>
                 <p>Pilih kategori layanan di bawah ini untuk melihat hasil karya dan proyek dari masing-masing divisi layanan Campus Creative.</p>
             </div>
 
-            @php
-                $filterCategories = collect();
+            @if(isset($portfolios) && $portfolios->isNotEmpty())
+                @php
+                    $filterCategories = collect();
 
-                // 1. Ambil kategori filter langsung dari tabel Services yang aktif di database
-                if (isset($services) && $services->isNotEmpty()) {
-                    foreach ($services as $srv) {
-                        $slug = \Illuminate\Support\Str::slug($srv->title);
-                        if ($slug) {
-                            $filterCategories->put($slug, $srv->title);
+                    // 1. Ambil kategori filter langsung dari tabel Services yang aktif di database
+                    if (isset($services) && $services->isNotEmpty()) {
+                        foreach ($services as $srv) {
+                            $slug = \Illuminate\Support\Str::slug($srv->title);
+                            if ($slug) {
+                                $filterCategories->put($slug, $srv->title);
+                            }
                         }
                     }
-                } else {
-                    // Fallback jika tabel services masih kosong
-                    $filterCategories = collect([
-                        'social-media-management'   => 'Social Media Management',
-                        'desain-feed-instagram'     => 'Desain Feed Instagram',
-                        'branding-kit'              => 'Branding Kit',
-                        'photography-videography'   => 'Photography & Videography',
-                        'editing-video'             => 'Editing Video',
-                        'desain-ui-ux-prototype'    => 'Desain UI & UX Prototype',
-                    ]);
-                }
 
-                // 2. Tambahkan kategori dari portofolio jika ada kategori lama yang belum masuk daftar layanan
-                if (isset($portfolios) && $portfolios->isNotEmpty()) {
+                    // 2. Tambahkan kategori dari portofolio jika ada kategori yang belum masuk daftar layanan
                     foreach ($portfolios as $porto) {
                         $slug = \Illuminate\Support\Str::slug($porto->category);
                         if ($slug && !$filterCategories->has($slug)) {
                             $filterCategories->put($slug, $porto->category);
                         }
                     }
-                }
-            @endphp
+                @endphp
 
-            {{-- Button Filter Layanan --}}
-            <div class="service-filter-tabs" role="tablist" aria-label="Filter Portofolio Berdasarkan Layanan">
-                <button type="button" class="filter-tab-btn active" data-filter="all" role="tab" aria-selected="true">
-                    Semua Layanan
-                </button>
-                @foreach($filterCategories as $slug => $label)
-                    <button type="button" class="filter-tab-btn" data-filter="{{ $slug }}" role="tab" aria-selected="false">
-                        {{ $label }}
+                {{-- Button Filter Layanan --}}
+                <div class="service-filter-tabs" role="tablist" aria-label="Filter Portofolio Berdasarkan Layanan">
+                    <button type="button" class="filter-tab-btn active" data-filter="all" role="tab" aria-selected="true">
+                        Semua Layanan
                     </button>
-                @endforeach
-            </div>
+                    @foreach($filterCategories as $slug => $label)
+                        <button type="button" class="filter-tab-btn" data-filter="{{ $slug }}" role="tab" aria-selected="false">
+                            {{ $label }}
+                        </button>
+                    @endforeach
+                </div>
 
-            {{-- Grid Item Portofolio (Dinamis jika tersedia + Versi Statis) --}}
-            <div class="porto-showcase-grid" id="portoGrid">
-                {{-- 1. Render Data Dinamis dari Database jika sudah ada --}}
-                @if(isset($portfolios) && count($portfolios) > 0)
+                {{-- Grid Item Portofolio --}}
+                <div class="porto-showcase-grid" id="portoGrid">
                     @foreach($portfolios as $portfolio)
                         @php
                             $categorySlug = \Illuminate\Support\Str::slug($portfolio->category);
@@ -242,57 +229,26 @@
                             @endif
                         </div>
                     @endforeach
-                @else
-                    {{-- 2. Render Versi Statis untuk Setiap Layanan --}}
-                    @foreach($staticPortfolios as $item)
-                        <div class="porto-tile-item" data-category="{{ $item['slug'] }}">
-                            <a href="{{ $item['link'] }}" {!! $item['link'] !== '#' ? 'target="_blank" rel="noopener noreferrer"' : '' !!} class="porto-tile-link">
-                                <span class="porto-tile-badge">{{ $item['category'] }}</span>
+                </div>
 
-                                @if($item['is_video'])
-                                    <span class="porto-video-pill" aria-hidden="true" title="Putar Video">
-                                        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                                            <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                                        </svg>
-                                    </span>
-                                @endif
-
-                                <img
-                                    src="{{ $item['image'] }}"
-                                    alt="{{ $item['title'] }}"
-                                    loading="lazy"
-                                    data-fallback="{{ $item['fallback'] }}"
-                                >
-
-                                <div class="porto-tile-overlay">
-                                    <div class="porto-overlay-icon" aria-hidden="true">
-                                        @if($item['is_video'])
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                                                <polygon points="6 4 20 12 6 20 6 4"></polygon>
-                                            </svg>
-                                        @else
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-                                                <circle cx="12" cy="12" r="3"></circle>
-                                            </svg>
-                                        @endif
-                                    </div>
-                                    <h3 class="porto-overlay-title">{{ $item['title'] }}</h3>
-                                    <span class="porto-overlay-cat">{{ $item['is_video'] ? 'Tonton Video • ' . $item['category'] : $item['category'] }}</span>
-                                </div>
-                            </a>
-                        </div>
-                    @endforeach
-                @endif
-            </div>
-
-            {{-- Empty State jika kategori tertentu tidak memiliki item --}}
-            <div class="porto-empty-filter" id="portoEmptyState">
-                <p>Belum ada portofolio yang ditampilkan untuk kategori layanan <strong id="selectedServiceName">ini</strong>.</p>
-                <button type="button" class="filter-tab-btn active" onclick="document.querySelector('.filter-tab-btn[data-filter=\'all\']').click()">
-                    Tampilkan Semua Portofolio
-                </button>
-            </div>
+                {{-- Empty State jika kategori filter tertentu kosong --}}
+                <div class="porto-empty-filter" id="portoEmptyState">
+                    <p>Belum ada portofolio yang ditampilkan untuk kategori layanan <strong id="selectedServiceName">ini</strong>.</p>
+                    <button type="button" class="filter-tab-btn active" onclick="document.querySelector('.filter-tab-btn[data-filter=\'all\']').click()">
+                        Tampilkan Semua Portofolio
+                    </button>
+                </div>
+            @else
+                {{-- Empty State jika belum ada portofolio sama sekali (jumlah = 0) --}}
+                <div class="porto-empty-filter visible">
+                    <h3 style="color: var(--color-black); font-size: 1.35rem; font-weight: 800; margin-bottom: 0.5rem;">
+                        Portofolio Belum Diupload
+                    </h3>
+                    <p style="margin-bottom: 0;">
+                        Saat ini belum ada karya portofolio yang dipublikasikan. Silakan kunjungi kembali halaman ini dalam waktu dekat.
+                    </p>
+                </div>
+            @endif
         </div>
     </section>
 
