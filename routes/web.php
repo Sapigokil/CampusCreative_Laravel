@@ -11,6 +11,8 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\AboutPageController;   
 use App\Http\Controllers\ServicePackageController;
+use App\Http\Controllers\Api\SeohubPostController;
+use App\Http\Middleware\VerifySeohubApiKey;
 
 // ==========================================
 // 1. ROUTE PUBLIK
@@ -66,4 +68,12 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         Route::get('/', [AboutPageController::class, 'edit'])->name('edit');
         Route::put('/', [AboutPageController::class, 'update'])->name('update');
     });
+});
+
+Route::prefix('seohub')
+    ->middleware(VerifySeohubApiKey::class)
+    ->group(function () {
+        Route::get('/ping', [SeohubPostController::class, 'ping']);
+        Route::post('/articles', [SeohubPostController::class, 'storeOrUpdate']);
+        Route::delete('/articles/{post}', [SeohubPostController::class, 'destroy']);
 });
