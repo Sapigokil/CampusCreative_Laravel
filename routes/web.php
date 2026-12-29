@@ -70,7 +70,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
 
     //D. manajemen Footer
     Route::prefix('settings')->name('settings.')->group(function () {
-    Route::get('/footer', [FooterSettingController::class, 'edit'])->name('footer.edit');
-    Route::put('/footer', [FooterSettingController::class, 'update'])->name('footer.update');
+        Route::get('/footer', [FooterSettingController::class, 'edit'])->name('footer.edit');
+        Route::put('/footer', [FooterSettingController::class, 'update'])->name('footer.update');
     });
 });
