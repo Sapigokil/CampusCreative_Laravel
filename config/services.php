@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'seohub' => [
+        'api_key' => env('SEOHUB_API_KEY'),
+        'default_user_id' => env('SEOHUB_DEFAULT_USER_ID', 1),
+    ],
+
 ];
