@@ -24,6 +24,31 @@
         .main-nav ul{ list-style: none; display: flex; align-items: center; gap: 2.5rem; margin: 0; padding: 0;}
         .main-nav a{ text-decoration: none; color: var(--color-dark-grey); font-weight: 700; font-size: 0.95rem; transition: color 0.3s ease;}
         .main-nav a:hover{ color: var(--color-orange);}
+        .footer-socials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 1.25rem;
+        }
+        .footer-social-link {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+            color: #ffffff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.25s ease;
+        }
+        .footer-social-link:hover {
+            background: #ff6b00;
+            border-color: #ff6b00;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
 
         /* Tombol Login di Navbar */
         .main-nav a.nav-btn-login{ background-color: var(--color-orange); color: var(--color-white) !important; padding: 10px 24px; border-radius: 12px; font-weight: 700; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); box-shadow: 0 8px 20px rgba(255, 107, 0, 0.25);}
@@ -106,45 +131,86 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col">
-                    <a href="{{ route('home') }}" class="logo" style="color: var(--color-white); margin-bottom: 1.5rem; display: block;">Campus <span>Creative</span></a>
-                    <p>Agensi kreatif dan manajemen media sosial di Semarang. Kami berfokus pada visual yang berkarakter, konten yang relevan, dan strategi terukur untuk membantu brand Anda tumbuh secara digital.</p>
-                </div>
-                
-                <div class="footer-col">
-                    <h4>Layanan Kami</h4>
-                    <ul>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="{{ route('home') }}" class="logo" style="color: var(--color-white); margin-bottom: 1.5rem; display: block;">Campus <span>Creative</span></a>
+                <p>{{ $footer?->description ?? 'Agensi kreatif dan manajemen media sosial di Semarang. Kami berfokus pada visual yang berkarakter, konten yang relevan, dan strategi terukur untuk membantu brand Anda tumbuh secara digital.' }}</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Layanan Kami</h4>
+                <ul>
+                    @forelse($footerServices as $srv)
+                        <li>
+                            <a href="{{ route('home') }}/#layanan">{{ $srv->title }}</a>
+                        </li>
+                    @empty
                         <li><a href="{{ route('home') }}/#layanan">Social Media Management</a></li>
                         <li><a href="{{ route('home') }}/#layanan">Desain Feed Instagram</a></li>
-                        <li><a href="{{ route('home') }}/#layanan">Branding Kit & Desain Grafis</a></li>
-                        <li><a href="{{ route('home') }}/#layanan">Photography, Videography & Editing</a></li>
-                        <li><a href="{{ route('home') }}/#layanan">Desain UI & UX Prototype</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Tautan Perusahaan</h4>
-                    <ul>
-                        <li><a href="{{ route('front.about') }}">Tentang Kami</a></li>
-                        <li><a href="{{ route('front.porto') }}">Portofolio Karya</a></li>
-                        <li><a href="{{ route('front.blog.index') }}">Artikel Blog</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h4>Hubungi Kami</h4>
-                    <p>Jl. Tamansari Hill Residen. Blok B01,<br>Kel. Mangunharjo, Kec. Tembalang,<br>Semarang, Jawa Tengah</p>
-                    <p style="margin-top: 1rem;"><strong>Email:</strong> halo@campus.web.id</p>
-                    <p><strong>WhatsApp:</strong> <a href="https://wa.me/62816282136" target="_blank" style="color: inherit; text-decoration: none;">+62 816 282 136</a></p>
-                </div>
+                        <li><a href="{{ route('home') }}/#layanan">Branding Kit &amp; Desain Grafis</a></li>
+                        <li><a href="{{ route('home') }}/#layanan">Photography, Videography &amp; Editing</a></li>
+                        <li><a href="{{ route('home') }}/#layanan">Desain UI &amp; UX Prototype</a></li>
+                    @endforelse
+                </ul>
             </div>
-            
-            <div class="footer-bottom">
-                <p>&copy; {{ date('Y') }} Campus Creative - Agensi Industri Kreatif &amp; Media Sosial Semarang. All Rights Reserved.</p>
+
+            <div class="footer-col">
+                <h4>Tautan Perusahaan</h4>
+                <ul>
+                    <li><a href="{{ route('front.about') }}">Tentang Kami</a></li>
+                    <li><a href="{{ route('front.porto') }}">Portofolio Karya</a></li>
+                    <li><a href="{{ route('front.blog.index') }}">Artikel Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Hubungi Kami</h4>
+                <p>{!! nl2br(e($footer?->address ?? "Jl. Tamansari Hill Residen. Blok B01,\nKel. Mangunharjo, Kec. Tembalang,\nSemarang, Jawa Tengah")) !!}</p>
+                <p style="margin-top: 1rem;"><strong>Email:</strong> {{ $footer?->email ?? 'halo@campus.web.id' }}</p>
+                <p><strong>WhatsApp:</strong> <a href="{{ $footer?->whatsapp_url ?? 'https://wa.me/62816282136' }}" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">{{ $footer?->phone ?? '+62 816 282 136' }}</a></p>
+                @if($footer?->social_links)
+                    <div class="footer-socials">
+                        @foreach($footer->social_links as $label => $url)
+                            <a href="{{ $url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ $label }}" title="{{ $label }}" class="footer-social-link">
+                                @switch($label)
+                                    @case('Instagram')
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                        </svg>
+                                        @break
+
+                                    @case('TikTok')
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                                        </svg>
+                                        @break
+
+                                    @case('YouTube')
+                                        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                        </svg>
+                                        @break
+
+                                    @case('LinkedIn')
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                        </svg>
+                                        @break
+                                @endswitch
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
             </div>
         </div>
+
+        <div class="footer-bottom">
+            <p>{{ $footer?->copyright_text ?? '© ' . date('Y') . ' Campus Creative - Agensi Industri Kreatif & Media Sosial Semarang. All Rights Reserved.' }}</p>
+        </div>
+    </div>
     </footer>
 
     <script>

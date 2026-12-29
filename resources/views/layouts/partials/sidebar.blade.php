@@ -157,6 +157,25 @@
                     </ul>
                 </div>
             </li>
+            {{-- ========================================================= --}}
+            {{-- 5. Setting Footer --}}
+            {{-- ========================================================= --}}
+            <li class="nav-item mt-2">
+                <a class="sidenav-category-toggle" onclick="toggleAccordion('catSetting', this)" aria-expanded="{{ $isArtikelActive ? 'true' : 'false' }}">
+                    <span class="cat-title">Web Settings</span>
+                    <i class="fas fa-chevron-down cat-icon"></i>
+                </a>
+                
+                <div class="category-wrapper {{ $isArtikelActive ? 'show' : '' }}" id="catSetting">
+                    <ul class="navbar-nav" style="margin-top:0;">
+                        <li class="nav-item">
+                            <a href="{{ route('admin.settings.footer.edit') }}" class="nav-link {{ request()->routeIs('admin.settings.footer.*') ? 'active' : '' }}">
+                                Footer
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </li>
         </ul>
     </div>
 </div>

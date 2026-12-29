@@ -11,6 +11,7 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\AboutPageController;   
 use App\Http\Controllers\ServicePackageController;
+use App\Http\Controllers\FooterSettingController;   
 
 // ==========================================
 // 1. ROUTE PUBLIK
@@ -65,5 +66,11 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::prefix('about')->name('about.')->group(function () {
         Route::get('/', [AboutPageController::class, 'edit'])->name('edit');
         Route::put('/', [AboutPageController::class, 'update'])->name('update');
+    });
+
+    //D. manajemen Footer
+    Route::prefix('settings')->name('settings.')->group(function () {
+    Route::get('/footer', [FooterSettingController::class, 'edit'])->name('footer.edit');
+    Route::put('/footer', [FooterSettingController::class, 'update'])->name('footer.update');
     });
 });
