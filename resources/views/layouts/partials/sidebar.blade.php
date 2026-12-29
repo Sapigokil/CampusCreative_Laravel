@@ -57,125 +57,163 @@
             </li>
 
             {{-- ========================================================= --}}
-            {{-- 2. MANAJEMEN ARTIKEL (KATEGORI ACCORDION) --}}
+            {{-- 2. MANAJEMEN ARTIKEL (Admin & Publisher) --}}
             {{-- ========================================================= --}}
-            @php
-                $isArtikelActive = request()->routeIs('admin.posts.*');
-            @endphp
-            <li class="nav-item mt-2">
-                <a class="sidenav-category-toggle" onclick="toggleAccordion('catArtikel', this)" aria-expanded="{{ $isArtikelActive ? 'true' : 'false' }}">
-                    <span class="cat-title">Manajemen Artikel</span>
-                    <i class="fas fa-chevron-down cat-icon"></i>
-                </a>
-                
-                <div class="category-wrapper {{ $isArtikelActive ? 'show' : '' }}" id="catArtikel">
-                    <ul class="navbar-nav" style="margin-top:0;">
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.posts.index') ? 'active' : '' }}" href="{{ route('admin.posts.index') }}">
-                                <span class="nav-link-text">Semua Artikel</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.posts.create') ? 'active' : '' }}" href="{{ route('admin.posts.create') }}">
-                                <span class="nav-link-text">Tulis Artikel</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </li>
+            @canany(['posts.view', 'posts.create'])
+                @php
+                    $isArtikelActive = request()->routeIs('admin.posts.*');
+                @endphp
+                <li class="nav-item mt-2">
+                    <a class="sidenav-category-toggle" onclick="toggleAccordion('catArtikel', this)" aria-expanded="{{ $isArtikelActive ? 'true' : 'false' }}">
+                        <span class="cat-title">Manajemen Artikel</span>
+                        <i class="fas fa-chevron-down cat-icon"></i>
+                    </a>
+                    
+                    <div class="category-wrapper {{ $isArtikelActive ? 'show' : '' }}" id="catArtikel">
+                        <ul class="navbar-nav" style="margin-top:0;">
+                            @can('posts.view')
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('admin.posts.index') ? 'active' : '' }}" href="{{ route('admin.posts.index') }}">
+                                        <span class="nav-link-text">Semua Artikel</span>
+                                    </a>
+                                </li>
+                            @endcan
+                            @can('posts.create')
+                                <li class="nav-item">
+                                    <a class="nav-link {{ request()->routeIs('admin.posts.create') ? 'active' : '' }}" href="{{ route('admin.posts.create') }}">
+                                        <span class="nav-link-text">Tulis Artikel</span>
+                                    </a>
+                                </li>
+                            @endcan
+                        </ul>
+                    </div>
+                </li>
+            @endcanany
 
             {{-- ========================================================= --}}
-            {{-- 3. KONTEN BERANDA (KATEGORI ACCORDION) --}}
+            {{-- 3. KONTEN BERANDA (Khusus Admin / settings.manage) --}}
             {{-- ========================================================= --}}
-            @php
-                $isBerandaActive = request()->routeIs('admin.beranda.*');
-            @endphp
-            <li class="nav-item mt-2">
-                <a class="sidenav-category-toggle" onclick="toggleAccordion('catBeranda', this)" aria-expanded="{{ $isBerandaActive ? 'true' : 'false' }}">
-                    <span class="cat-title">Konten Beranda</span>
-                    <i class="fas fa-chevron-down cat-icon"></i>
-                </a>
-                
-                <div class="category-wrapper {{ $isBerandaActive ? 'show' : '' }}" id="catBeranda">
-                    <ul class="navbar-nav" style="margin-top:0;">
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.beranda.hero.*') ? 'active' : '' }}" href="{{ route('admin.beranda.hero.index') }}">
-                                <span class="nav-link-text">1. Hero Image (Slider)</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.beranda.clients.*') ? 'active' : '' }}" href="{{ route('admin.beranda.clients.index') }}">
-                                <span class="nav-link-text">2. Logo Klien</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.beranda.services.*') ? 'active' : '' }}" href="{{ route('admin.beranda.services.index') }}">
-                                <span class="nav-link-text">3. Layanan Utama</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.beranda.service-packages.*') ? 'active' : '' }}" href="{{ route('admin.beranda.service-packages.index') }}" style="padding-left: 2.2rem;">
-                                <span class="nav-link-text"><span>&ensp;&nbsp;</span>↳ Paket Layanan</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.beranda.portfolios.*') ? 'active' : '' }}" href="{{ route('admin.beranda.portfolios.index') }}">
-                                <span class="nav-link-text">4. Karya / Portofolio</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.beranda.testimonials.*') ? 'active' : '' }}" href="{{ route('admin.beranda.testimonials.index') }}">
-                                <span class="nav-link-text">5. Review Client</span>
-                            </a>
-                        </li>
-                        <!-- <li class="nav-item">
-                            <a class="nav-link" href="#">
-                                <span class="nav-link-text">6. Informasi Bisnis</span>
-                            </a>
-                        </li> -->
-                    </ul>
-                </div>
-            </li>
+            @can('settings.manage')
+                @php
+                    $isBerandaActive = request()->routeIs('admin.beranda.*');
+                @endphp
+                <li class="nav-item mt-2">
+                    <a class="sidenav-category-toggle" onclick="toggleAccordion('catBeranda', this)" aria-expanded="{{ $isBerandaActive ? 'true' : 'false' }}">
+                        <span class="cat-title">Konten Beranda</span>
+                        <i class="fas fa-chevron-down cat-icon"></i>
+                    </a>
+                    
+                    <div class="category-wrapper {{ $isBerandaActive ? 'show' : '' }}" id="catBeranda">
+                        <ul class="navbar-nav" style="margin-top:0;">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.beranda.hero.*') ? 'active' : '' }}" href="{{ route('admin.beranda.hero.index') }}">
+                                    <span class="nav-link-text">1. Hero Image (Slider)</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.beranda.clients.*') ? 'active' : '' }}" href="{{ route('admin.beranda.clients.index') }}">
+                                    <span class="nav-link-text">2. Logo Klien</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.beranda.services.*') ? 'active' : '' }}" href="{{ route('admin.beranda.services.index') }}">
+                                    <span class="nav-link-text">3. Layanan Utama</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.beranda.service-packages.*') ? 'active' : '' }}" href="{{ route('admin.beranda.service-packages.index') }}" style="padding-left: 2.2rem;">
+                                    <span class="nav-link-text"><span>&ensp;&nbsp;</span>↳ Paket Layanan</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.beranda.portfolios.*') ? 'active' : '' }}" href="{{ route('admin.beranda.portfolios.index') }}">
+                                    <span class="nav-link-text">4. Karya / Portofolio</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.beranda.testimonials.*') ? 'active' : '' }}" href="{{ route('admin.beranda.testimonials.index') }}">
+                                    <span class="nav-link-text">5. Review Client</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                {{-- ========================================================= --}}
+                {{-- 4. MANAJEMEN TENTANG KITA (ABOUT US) --}}
+                {{-- ========================================================= --}}
+                @php
+                    $isAboutActive = request()->routeIs('admin.about.*');
+                @endphp
+                <li class="nav-item mt-2">
+                    <a class="sidenav-category-toggle" onclick="toggleAccordion('catAbout', this)" aria-expanded="{{ $isAboutActive ? 'true' : 'false' }}">
+                        <span class="cat-title">Tentang Kita</span>
+                        <i class="fas fa-chevron-down cat-icon"></i>
+                    </a>
+                    <div class="category-wrapper {{ $isAboutActive ? 'show' : '' }}" id="catAbout">
+                        <ul class="navbar-nav" style="margin-top:0;">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.about.*') ? 'active' : '' }}" href="{{ route('admin.about.edit') }}">
+                                    <span class="nav-link-text">~ Tentang Kita (About Us)</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+
+                {{-- ========================================================= --}}
+                {{-- 5. WEB SETTINGS (Setting Footer) --}}
+                {{-- ========================================================= --}}
+                @php
+                    $isSettingActive = request()->routeIs('admin.settings.*');
+                @endphp
+                <li class="nav-item mt-2">
+                    <a class="sidenav-category-toggle" onclick="toggleAccordion('catSetting', this)" aria-expanded="{{ $isSettingActive ? 'true' : 'false' }}">
+                        <span class="cat-title">Web Settings</span>
+                        <i class="fas fa-chevron-down cat-icon"></i>
+                    </a>
+                    
+                    <div class="category-wrapper {{ $isSettingActive ? 'show' : '' }}" id="catSetting">
+                        <ul class="navbar-nav" style="margin-top:0;">
+                            <li class="nav-item">
+                                <a href="{{ route('admin.settings.footer.edit') }}" class="nav-link {{ request()->routeIs('admin.settings.footer.*') ? 'active' : '' }}">
+                                    <span class="nav-link-text">Footer</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endcan
+
             {{-- ========================================================= --}}
-            {{-- 4. MANAJEMEN TENTANG KITA (ABOUT US) --}}
+            {{-- 6. USER MANAGEMENT (Khusus Admin / users.manage) --}}
             {{-- ========================================================= --}}
-            @php
-                $isAboutActive = request()->routeIs('admin.about.*');
-            @endphp
-            <li class="nav-item mt-2">
-                <a class="sidenav-category-toggle" onclick="toggleAccordion('catAbout', this)" aria-expanded="{{ $isAboutActive ? 'true' : 'false' }}">
-                    <span class="cat-title">Tentang Kita</span>
-                    <i class="fas fa-chevron-down cat-icon"></i>
-                </a>
-                <div class="category-wrapper {{ $isAboutActive ? 'show' : '' }}" id="catAbout">
-                    <ul class="navbar-nav" style="margin-top:0;">
-                        <li class="nav-item">
-                            <a class="nav-link {{ request()->routeIs('admin.about.*') ? 'active' : '' }}" href="{{ route('admin.about.edit') }}">
-                                <span class="nav-link-text">~ Tentang Kita (About Us)</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </li>
-            {{-- ========================================================= --}}
-            {{-- 5. Setting Footer --}}
-            {{-- ========================================================= --}}
-            <li class="nav-item mt-2">
-                <a class="sidenav-category-toggle" onclick="toggleAccordion('catSetting', this)" aria-expanded="{{ $isArtikelActive ? 'true' : 'false' }}">
-                    <span class="cat-title">Web Settings</span>
-                    <i class="fas fa-chevron-down cat-icon"></i>
-                </a>
-                
-                <div class="category-wrapper {{ $isArtikelActive ? 'show' : '' }}" id="catSetting">
-                    <ul class="navbar-nav" style="margin-top:0;">
-                        <li class="nav-item">
-                            <a href="{{ route('admin.settings.footer.edit') }}" class="nav-link {{ request()->routeIs('admin.settings.footer.*') ? 'active' : '' }}">
-                                Footer
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-            </li>
+            @can('users.manage')
+                @php
+                    $isUserActive = request()->routeIs('admin.users.*');
+                @endphp
+                <li class="nav-item mt-2">
+                    <a class="sidenav-category-toggle" onclick="toggleAccordion('catUsers', this)" aria-expanded="{{ $isUserActive ? 'true' : 'false' }}">
+                        <span class="cat-title">User Management</span>
+                        <i class="fas fa-chevron-down cat-icon"></i>
+                    </a>
+                    
+                    <div class="category-wrapper {{ $isUserActive ? 'show' : '' }}" id="catUsers">
+                        <ul class="navbar-nav" style="margin-top:0;">
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.users.index') ? 'active' : '' }}" href="{{ route('admin.users.index') }}">
+                                    <span class="nav-link-text">Semua User</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.users.create') ? 'active' : '' }}" href="{{ route('admin.users.create') }}">
+                                    <span class="nav-link-text">Tambah User</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </li>
+            @endcan
         </ul>
     </div>
 </div>

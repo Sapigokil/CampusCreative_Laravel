@@ -9,10 +9,11 @@ use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ServiceController;
 use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\TestimonialController;
-use App\Http\Controllers\AboutPageController;   
+use App\Http\Controllers\AboutPageController;
 use App\Http\Controllers\ServicePackageController;
 use App\Http\Controllers\FooterSettingController;
-use App\Http\Controllers\SitemapController;   
+use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\UserController;
 
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
@@ -24,7 +25,7 @@ Route::controller(FrontController::class)->group(function () {
     Route::get('/tentang', 'about')->name('front.about');
     Route::get('/porto', 'porto')->name('front.porto');
     Route::get('/artikel', 'blogIndex')->name('front.blog.index');
-    Route::get('/artikel/{slug}', 'blogShow')->name('front.blog.show'); 
+    Route::get('/artikel/{slug}', 'blogShow')->name('front.blog.show');
     Route::get('/layanan/{slug}', 'serviceShow')->name('front.service.show');
 });
 
@@ -38,10 +39,10 @@ Route::controller(AuthController::class)->group(function () {
 });
 
 // ==========================================
-// 3. ROUTE ADMIN (Terlindungi Middleware)  
+// 3. ROUTE ADMIN (Terlindungi Middleware)
 // ==========================================
 Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () {
-    
+
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('dashboard');
@@ -50,7 +51,7 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::resource('posts', PostController::class)->except(['show']);
     Route::controller(PostController::class)->prefix('posts')->name('posts.')->group(function () {
         Route::post('/{post}/archive', 'archive')->name('archive');
-        Route::post('/{post}/publish', 'publish')->name('publish'); 
+        Route::post('/{post}/publish', 'publish')->name('publish');
         Route::post('/upload-image', 'uploadImage')->name('upload-image');
         Route::get('/media-library', 'listImages')->name('media-library');
     });
@@ -64,16 +65,21 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
         Route::resource('portfolios', PortfolioController::class)->except(['show']);
         Route::resource('testimonials', TestimonialController::class)->except(['show']);
     });
-    
+
     // C. Manajemen Tentang Halaman
     Route::prefix('about')->name('about.')->group(function () {
         Route::get('/', [AboutPageController::class, 'edit'])->name('edit');
         Route::put('/', [AboutPageController::class, 'update'])->name('update');
     });
 
-    //D. manajemen Footer
+    // D. Manajemen Footer
     Route::prefix('settings')->name('settings.')->group(function () {
         Route::get('/footer', [FooterSettingController::class, 'edit'])->name('footer.edit');
         Route::put('/footer', [FooterSettingController::class, 'update'])->name('footer.update');
+    });
+
+    // E. Manajemen User & Role (Khusus Admin / users.manage)
+    Route::middleware(['permission:users.manage'])->group(function () {
+        Route::resource('users', UserController::class)->except(['show']);
     });
 });
