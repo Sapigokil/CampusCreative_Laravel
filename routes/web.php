@@ -11,7 +11,10 @@ use App\Http\Controllers\PortfolioController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\AboutPageController;   
 use App\Http\Controllers\ServicePackageController;
-use App\Http\Controllers\FooterSettingController;   
+use App\Http\Controllers\FooterSettingController;
+use App\Http\Controllers\SitemapController;   
+
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 // ==========================================
 // 1. ROUTE PUBLIK

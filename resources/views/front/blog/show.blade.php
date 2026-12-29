@@ -1,7 +1,95 @@
 @extends('layouts.front')
 
-@section('title', $post->title . ' | Campus Creative')
-@section('meta_description', $post->meta_description ?: \Illuminate\Support\Str::limit(strip_tags($post->content), 155))
+@php
+    $seoTitle = $post->seo_title ?? $post->title;
+    $seoDescription = $post->seo_description ?? \Illuminate\Support\Str::limit(strip_tags((string) $post->content), 155);
+    $canonicalUrl = !empty($post->canonical_url) ? $post->canonical_url : url()->current();
+    $robotsDirective = ($post->no_index ?? false) ? 'noindex, nofollow' : 'index, follow';
+    $ogImage = $post->seo_image ?? (!empty($post->featured_image) ? asset('storage/' . ltrim($post->featured_image, '/')) : asset('storage/logo.png'));
+
+    $wordCount = str_word_count(strip_tags((string) ($post->content ?? '')));
+    $readMinutes = $post->reading_time ?: max(1, (int) ceil($wordCount / 200));
+    $tags = !empty($post->tags) ? array_filter(array_map('trim', explode(',', $post->tags))) : [];
+
+    $breadcrumbItems = [
+        [
+            '@type' => 'ListItem',
+            'position' => 1,
+            'name' => 'Beranda',
+            'item' => route('home'),
+        ],
+        [
+            '@type' => 'ListItem',
+            'position' => 2,
+            'name' => 'Artikel',
+            'item' => route('front.blog.index'),
+        ],
+        [
+            '@type' => 'ListItem',
+            'position' => 3,
+            'name' => $post->title,
+            'item' => $canonicalUrl,
+        ],
+    ];
+
+    $blogPostingSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BlogPosting',
+        'headline' => $seoTitle,
+        'description' => $seoDescription,
+        'image' => [$ogImage],
+        'mainEntityOfPage' => [
+            '@type' => 'WebPage',
+            '@id' => $canonicalUrl,
+        ],
+        'datePublished' => optional($post->created_at)->toIso8601String(),
+        'dateModified' => optional($post->updated_at ?? $post->created_at)->toIso8601String(),
+        'author' => [
+            '@type' => 'Person',
+            'name' => $post->author->name ?? 'Tim Campus',
+        ],
+        'publisher' => [
+            '@type' => 'Organization',
+            'name' => 'Campus Creative',
+            'logo' => [
+                '@type' => 'ImageObject',
+                'url' => asset('/assets/img/logo.png'),
+            ],
+        ],
+    ];
+
+    if (!empty($tags)) {
+        $blogPostingSchema['keywords'] = implode(', ', $tags);
+    }
+
+    $breadcrumbSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'BreadcrumbList',
+        'itemListElement' => $breadcrumbItems,
+    ];
+@endphp
+
+@section('title', $seoTitle . ' | Campus Creative')
+@section('meta_description', $seoDescription)
+@section('meta_robots', $robotsDirective)
+@section('canonical_url', $canonicalUrl)
+@section('og_type', 'article')
+@section('og_title', $seoTitle)
+@section('og_image', $ogImage)
+
+@push('head')
+    <meta property="article:published_time" content="{{ optional($post->created_at)->toIso8601String() }}">
+    <meta property="article:modified_time" content="{{ optional($post->updated_at ?? $post->created_at)->toIso8601String() }}">
+    @if($post->category)
+        <meta property="article:section" content="{{ $post->category->name }}">
+    @endif
+    @foreach($tags as $tag)
+        <meta property="article:tag" content="{{ $tag }}">
+    @endforeach
+
+    <script type="application/ld+json">{!! json_encode($blogPostingSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    <script type="application/ld+json">{!! json_encode($breadcrumbSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @push('styles')
 <style>
@@ -35,12 +123,6 @@
 @endpush
 
 @section('content')
-@php
-    $wordCount = str_word_count(strip_tags($post->content ?? ''));
-    $readMinutes = max(1, ceil($wordCount / 200));
-    $tags = !empty($post->tags) ? array_filter(array_map('trim', explode(',', $post->tags))) : [];
-@endphp
-
 <article class="article-detail-wrapper">
     <div class="article-container">
         <nav class="article-breadcrumb">

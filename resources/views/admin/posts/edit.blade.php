@@ -10,7 +10,7 @@
     .card { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px; color: #333; }
     .form-group { margin-bottom: 20px; }
     label { display: block; margin-bottom: 8px; font-weight: bold; font-size: 14px; color: #333; }
-    input[type="text"], select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; color: #333; }
+    input[type="text"], input[type="url"], select, textarea { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; color: #333; }
 
     .form-sidebar-card { padding: 20px; }
     .form-sidebar-card h3 { margin-top: 0; font-size: 16px; border-bottom: 1px solid #eee; padding-bottom: 10px; margin-bottom: 15px; color: #000; }
@@ -48,6 +48,8 @@
     .share-link-box button:hover { background: #218838; }
 
     .editor-tips { font-size: 12px; color: #666; margin-top: 8px; padding: 8px 12px; background: #f8f9fa; border-left: 3px solid #ff6b00; display: inline-block; }
+    .checkbox-label { display: flex; align-items: center; gap: 8px; font-weight: normal; cursor: pointer; margin-bottom: 0; }
+    .checkbox-label input[type="checkbox"] { width: auto; cursor: pointer; }
 </style>
 @endpush
 
@@ -109,12 +111,27 @@
             <div class="card">
                 <h3>SEO & Ringkasan</h3>
                 <div class="form-group">
+                    <label>Meta Title (Opsional)</label>
+                    <input type="text" name="meta_title" value="{{ old('meta_title', $post->meta_title) }}" maxlength="255" placeholder="Judul khusus untuk Google (kosongkan jika sama dengan Judul Artikel)...">
+                </div>
+                <div class="form-group">
                     <label>Ringkasan (Excerpt)</label>
                     <textarea name="excerpt" rows="3" placeholder="Tulis ringkasan pendek untuk halaman depan...">{{ old('excerpt', $post->excerpt) }}</textarea>
                 </div>
                 <div class="form-group">
                     <label>Meta Description (SEO Google)</label>
-                    <textarea name="meta_description" rows="2" maxlength="160" placeholder="Deskripsi yang muncul di hasil pencarian Google...">{{ old('meta_description', $post->meta_description) }}</textarea>
+                    <textarea name="meta_description" rows="2" maxlength="160" placeholder="Deskripsi yang muncul di hasil pencarian Google (maks. 160 karakter)...">{{ old('meta_description', $post->meta_description) }}</textarea>
+                </div>
+                <div class="form-group">
+                    <label>Canonical URL (Opsional)</label>
+                    <input type="url" name="canonical_url" value="{{ old('canonical_url', $post->canonical_url) }}" placeholder="https://contoh.com/artikel/judul-asli">
+                    <small style="color: #666;">Biarkan kosong untuk otomatis menggunakan URL artikel ini.</small>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="no_index" value="1" {{ old('no_index', $post->no_index) ? 'checked' : '' }}>
+                        <span><strong>No-Index (noindex, nofollow)</strong> — Cegah artikel ini muncul di hasil pencarian Google.</span>
+                    </label>
                 </div>
             </div>
         </div>
@@ -161,6 +178,21 @@
                 <input type="file" name="featured_image" id="feat_img" style="display:none;" accept="image/*" onchange="previewImage(this)">
                 <small style="color: #666;">Klik gambar di atas untuk mengganti thumbnail (1200x675px).</small>
             </div>
+
+            <div class="card form-sidebar-card">
+                <h3>OG Image (Opsional)</h3>
+                <label for="og_img" class="img-preview" id="ogPreviewContainer">
+                    @if($post->og_image)
+                        <span id="ogPreviewPlaceholder" style="display:none;">Klik untuk upload</span>
+                        <img id="ogImagePreview" src="{{ asset('storage/' . $post->og_image) }}" alt="{{ $post->title }}">
+                    @else
+                        <span id="ogPreviewPlaceholder">Klik untuk upload</span>
+                        <img id="ogImagePreview" style="display:none;">
+                    @endif
+                </label>
+                <input type="file" name="og_image" id="og_img" style="display:none;" accept="image/*" onchange="previewOgImage(this)">
+                <small style="color: #666;">Gambar khusus share WhatsApp/Medsos (1200x630px). Jika kosong, otomatis memakai Featured Image.</small>
+            </div>
         </div>
     </div>
 </form>
@@ -184,6 +216,17 @@
             reader.onload = function(e) {
                 $('#imagePreview').attr('src', e.target.result).show();
                 $('#previewPlaceholder').hide();
+            }
+            reader.readAsDataURL(input.files[0]);
+        }
+    }
+
+    function previewOgImage(input) {
+        if (input.files && input.files[0]) {
+            var reader = new FileReader();
+            reader.onload = function(e) {
+                $('#ogImagePreview').attr('src', e.target.result).show();
+                $('#ogPreviewPlaceholder').hide();
             }
             reader.readAsDataURL(input.files[0]);
         }

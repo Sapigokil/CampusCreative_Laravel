@@ -4,7 +4,27 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Campus Creative | Agensi Digital Semarang')</title>
-    <meta name="description" content="@yield('meta_description', 'Campus Creative hadir membantu brand dan bisnis Anda tumbuh melalui Social Media Management, Desain Feed Instagram, Branding Kit, serta Produksi Konten Kreatif di Semarang.')">    
+    <meta name="description" content="@yield('meta_description', 'Campus Creative hadir membantu brand dan bisnis Anda tumbuh melalui Social Media Management, Desain Feed Instagram, Branding Kit, serta Produksi Konten Kreatif di Semarang.')">
+    <meta name="robots" content="@yield('meta_robots', 'index, follow')">
+    <link rel="canonical" href="@yield('canonical_url', url()->current())">
+
+    {{-- Open Graph --}}
+    <meta property="og:site_name" content="Campus Creative">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:title" content="@yield('og_title', 'Campus Creative | Agensi Digital Semarang')">
+    <meta property="og:description" content="@yield('meta_description', 'Campus Creative hadir membantu brand dan bisnis Anda tumbuh melalui Social Media Management, Desain Feed Instagram, Branding Kit, serta Produksi Konten Kreatif di Semarang.')">
+    <meta property="og:url" content="@yield('canonical_url', url()->current())">
+    <meta property="og:image" content="@yield('og_image', asset('storage/logo.png'))">
+
+    {{-- Twitter Card --}}
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('og_title', 'Campus Creative | Agensi Digital Semarang')">
+    <meta name="twitter:description" content="@yield('meta_description', 'Campus Creative hadir membantu brand dan bisnis Anda tumbuh melalui Social Media Management, Desain Feed Instagram, Branding Kit, serta Produksi Konten Kreatif di Semarang.')">
+    <meta name="twitter:image" content="@yield('og_image', asset('storage/logo.png'))">
+
+    @stack('head')
+
     <style>
         /* ==========================================================================
            Variabel Warna (60% Putih, 20% Gelap, 20% Oranye)
